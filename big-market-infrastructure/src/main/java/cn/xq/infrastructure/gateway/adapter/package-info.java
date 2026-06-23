@@ -1,0 +1,1 @@
+package cn.xq.infrastructure.gateway.adapter;
