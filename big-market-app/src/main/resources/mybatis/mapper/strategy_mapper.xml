@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.xq.infrastructure.persistent.dao.IStrategyDao">
+
+    <resultMap id="dataMap" type="cn.xq.infrastructure.persistent.po.Strategy">
+        <id property="id" column="id" />
+        <result property="strategyId" column="strategy_id" />
+        <result property="strategyDesc" column="strategy_desc" />
+        <result property="ruleModels" column="rule_models" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <select id="queryStrategyList" resultMap="dataMap">
+        select strategy_id
+        from strategy
+                 limit 10
+    </select>
+</mapper>

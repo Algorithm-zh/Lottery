@@ -87,7 +87,9 @@
         <dependency>
             <groupId>cn.xq</groupId>
             <artifactId>big-market-infrastructure</artifactId>
+            <scope>test</scope>
         </dependency>
+
     </dependencies>
 
     <build>
