@@ -18,7 +18,7 @@ public class StrategyRule {
     private Integer awardId;
     @Schema(description="抽奖规则类型[1-策略规则、2-奖品规则]")
     private Integer ruleType;
-    @Schema(description="抽奖规则类型[rule_lock]")
+    @Schema(description="抽奖规则类型[rule_random-随机值计算、rule_lock-抽奖几次后解锁、rule_luck_award-幸运奖（兜底）]")
     private String ruleModel;
     @Schema(description="抽奖规则比值")
     private String ruleValue;
