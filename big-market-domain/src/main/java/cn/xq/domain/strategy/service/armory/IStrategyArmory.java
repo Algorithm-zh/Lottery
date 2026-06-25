@@ -10,13 +10,6 @@ public interface IStrategyArmory {
      *
      * @param strategyId 策略ID
      */
-    void assembleLotteryStrategy(Long strategyId);
+    boolean assembleLotteryStrategy(Long strategyId);
 
-    /**
-     * 获取策略奖品ID
-     *
-     * @param strategyId 策略ID
-     * @return 奖品ID
-     */
-    Integer getRandomAwardId(Long strategyId);
 }

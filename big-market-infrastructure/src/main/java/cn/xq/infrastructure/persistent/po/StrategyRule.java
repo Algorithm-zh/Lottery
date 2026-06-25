@@ -13,7 +13,7 @@ public class StrategyRule {
     @Schema(description="id")
     private Long id;
     @Schema(description="抽奖策略ID")
-    private Integer strategyId;
+    private Long strategyId;
     @Schema(description="抽奖奖品ID")
     private Integer awardId;
     @Schema(description="抽奖规则类型[1-策略规则、2-奖品规则]")

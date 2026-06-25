@@ -1,9 +1,15 @@
 package cn.xq.infrastructure.persistent.repository;
 
 import cn.xq.domain.strategy.model.entity.StrategyAwardEntity;
+import cn.xq.domain.strategy.model.entity.StrategyEntity;
+import cn.xq.domain.strategy.model.entity.StrategyRuleEntity;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.infrastructure.persistent.dao.IStrategyAwardDao;
+import cn.xq.infrastructure.persistent.dao.IStrategyDao;
+import cn.xq.infrastructure.persistent.dao.IStrategyRuleDao;
+import cn.xq.infrastructure.persistent.po.Strategy;
 import cn.xq.infrastructure.persistent.po.StrategyAward;
+import cn.xq.infrastructure.persistent.po.StrategyRule;
 import cn.xq.infrastructure.persistent.redis.IRedisService;
 import cn.xq.types.common.Constants;
 import lombok.extern.slf4j.Slf4j;
@@ -25,6 +31,11 @@ import java.util.Map;
 @Repository
 public class StrategyRepository implements IStrategyRepository {
 
+    @Resource
+    private IStrategyDao strategyDao;
+
+    @Resource
+    private IStrategyRuleDao strategyRuleDao;
 
     @Resource
     private IStrategyAwardDao strategyAwardDao;
@@ -65,24 +76,71 @@ public class StrategyRepository implements IStrategyRepository {
     }
 
     @Override
-    public void storeStrategyAwardSearchRateTables(Long strategyId, BigDecimal rateRange, HashMap<Integer, Integer> shufflestrategyAwardSearchRateTables) {
+    public void storeStrategyAwardSearchRateTables(String key, BigDecimal rateRange, HashMap<Integer, Integer> shufflestrategyAwardSearchRateTables) {
 
         // 1.存储抽奖策略范围值，如10000，就生成10000以内的随机数
-        redisService.setValue(Constants.RedisKey.STRATEGY_RATE_RANGE_KEY + strategyId, rateRange.intValue());
+        redisService.setValue(Constants.RedisKey.STRATEGY_RATE_RANGE_KEY + key, rateRange.intValue());
 
         // 2.存储概率查找表
-        Map<Integer, Integer> cacheRateTable = redisService.getMap(Constants.RedisKey.STRATEGY_RATE_TABLE_KEY + strategyId);
+        Map<Integer, Integer> cacheRateTable = redisService.getMap(Constants.RedisKey.STRATEGY_RATE_TABLE_KEY + key);
         cacheRateTable.putAll(shufflestrategyAwardSearchRateTables);
     }
 
     @Override
     public int getRateRange(Long strategyId) {
-        return redisService.getValue(Constants.RedisKey.STRATEGY_RATE_RANGE_KEY + strategyId);
+        return getRateRange(String.valueOf(strategyId));
     }
 
     @Override
-    public Integer getStrategyAwardAssemble(Long strategyId, int rateKey) {
-        return redisService.getFromMap(Constants.RedisKey.STRATEGY_RATE_TABLE_KEY + strategyId, rateKey);
+    public int getRateRange(String key) {
+        return redisService.getValue(Constants.RedisKey.STRATEGY_RATE_RANGE_KEY + key);
+    }
+
+    @Override
+    public Integer getStrategyAwardAssemble(String key, int rateKey) {
+        return redisService.getFromMap(Constants.RedisKey.STRATEGY_RATE_TABLE_KEY + key, rateKey);
+    }
+
+    @Override
+    public StrategyEntity queryStrategyEntityByStrategyId(Long strategyId) {
+        String cacheKey = Constants.RedisKey.STRATEGY_KEY + strategyId;
+        StrategyEntity strategyEntity = redisService.getValue(cacheKey);
+        if(null != strategyEntity){
+            return strategyEntity;
+        }
+        Strategy strategy = strategyDao.queryStrategyByStrategyId(strategyId);
+        strategyEntity = StrategyEntity.builder()
+                .strategyId(strategy.getStrategyId())
+                .strategyDesc(strategy.getStrategyDesc())
+                .ruleModels(strategy.getRuleModels())
+                .build();
+        redisService.setValue(cacheKey, strategyEntity);
+        return strategyEntity;
+    }
+
+    /**
+     * 查询策略规则
+     * 这里没有用缓存是因为想在数据库数据发生变化的时候快速直接查出来，如果用缓存的话，需要考虑数据一致性，或者加定时器触发器之类的
+     * @param strategyId
+     * @param ruleModel
+     * @return
+     */
+    @Override
+    public StrategyRuleEntity queryStrategyRule(Long strategyId, String ruleModel) {
+        StrategyRule strategyRuleReq = new StrategyRule();
+        strategyRuleReq.setStrategyId(strategyId);
+        strategyRuleReq.setRuleModel(ruleModel);
+
+        StrategyRule strategyRule = strategyRuleDao.queryStrategyRule(strategyRuleReq);
+
+        return StrategyRuleEntity.builder()
+                .strategyId(strategyRule.getStrategyId())
+                .awardId(strategyRule.getAwardId())
+                .ruleType(strategyRule.getRuleType())
+                .ruleModel(strategyRule.getRuleModel())
+                .ruleValue(strategyRule.getRuleValue())
+                .ruleDesc(strategyRule.getRuleDesc())
+                .build();
     }
 
     private class log {
