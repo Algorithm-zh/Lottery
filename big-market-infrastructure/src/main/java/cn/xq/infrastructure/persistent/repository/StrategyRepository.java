@@ -3,6 +3,7 @@ package cn.xq.infrastructure.persistent.repository;
 import cn.xq.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.xq.domain.strategy.model.entity.StrategyEntity;
 import cn.xq.domain.strategy.model.entity.StrategyRuleEntity;
+import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.infrastructure.persistent.dao.IStrategyAwardDao;
 import cn.xq.infrastructure.persistent.dao.IStrategyDao;
@@ -150,6 +151,17 @@ public class StrategyRepository implements IStrategyRepository {
         strategyRule.setAwardId(awardId);
         strategyRule.setRuleModel(ruleModel);
         return strategyRuleDao.queryStrategyRuleValue(strategyRule);
+    }
+
+    @Override
+    public StrategyAwardRuleModelVO queryStrategyAwardRuleModel(Long strategyId, Integer awardId) {
+        StrategyAward strategyAward = new StrategyAward();
+        strategyAward.setStrategyId(strategyId);
+        strategyAward.setAwardId(awardId);
+        String ruleModels = strategyAwardDao.queryStrategyAwardRuleModels(strategyAward);
+        return StrategyAwardRuleModelVO.builder()
+                .ruleModels(ruleModels)
+                .build();
     }
 
     private class log {

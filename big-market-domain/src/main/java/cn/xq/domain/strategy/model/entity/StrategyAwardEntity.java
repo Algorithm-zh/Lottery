@@ -18,7 +18,7 @@ import java.math.BigDecimal;
 public class StrategyAwardEntity {
 
     @Schema(description="抽奖策略ID")
-    private Integer strategyId;
+    private Long strategyId;
     @Schema(description="抽奖奖品ID")
     private Integer awardId;
     @Schema(description="奖品库存总量")

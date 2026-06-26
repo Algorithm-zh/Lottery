@@ -1,7 +1,7 @@
 package cn.xq.domain.strategy.service.armory;
 
 /**
- * @description: TODO
+ * @description: 实际抽奖的接口
  */
 public interface IStrategyDispatch {
 
@@ -13,5 +13,12 @@ public interface IStrategyDispatch {
      */
     Integer getRandomAwardId(Long strategyId);
 
+    /**
+     * 获取策略奖品ID-权重抽奖
+     *
+     * @param strategyId 策略ID
+     * @param ruleWeightValue 权重值
+     * @return 奖品ID
+     */
     Integer getRandomAwardId(Long strategyId, String ruleWeightValue);
 }

@@ -32,9 +32,11 @@ public class StrategyEntity {
     }
 
     public String getRuleWeight(){
-        String[] ruleModels = this.ruleModels();
-        for (String ruleModel : ruleModels) {
-            if("rule_weight".equals(ruleModel))return ruleModel;
+        if(this.ruleModels != null && !this.ruleModels.isEmpty()){
+            String[] ruleModels = this.ruleModels();
+            for (String ruleModel : ruleModels) {
+                if("rule_weight".equals(ruleModel))return ruleModel;
+            }
         }
         return null;
     }
