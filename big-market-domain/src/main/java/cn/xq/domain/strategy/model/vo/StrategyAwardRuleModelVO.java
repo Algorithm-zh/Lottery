@@ -22,6 +22,7 @@ public class StrategyAwardRuleModelVO {
     private String ruleModels;
 
     public String[] raffleCenterRuleModelList(){
+        if(null == ruleModels) return null;
         List<String> ruleModelList = new ArrayList<>();
 
         String[] ruleModelValues = ruleModels.split(Constants.SPLIT);
