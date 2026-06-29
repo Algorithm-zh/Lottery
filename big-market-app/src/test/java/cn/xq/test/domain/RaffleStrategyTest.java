@@ -4,8 +4,8 @@ import cn.xq.domain.strategy.model.entity.RaffleAwardEntity;
 import cn.xq.domain.strategy.model.entity.RaffleFactorEntity;
 import cn.xq.domain.strategy.service.IRaffleStrategy;
 import cn.xq.domain.strategy.service.armory.IStrategyArmory;
-import cn.xq.domain.strategy.service.rule.impl.RuleLockLogicFilter;
-import cn.xq.domain.strategy.service.rule.impl.RuleWeightLogicFilter;
+import cn.xq.domain.strategy.service.rule.filter.impl.RuleLockLogicFilter;
+import cn.xq.domain.strategy.service.rule.filter.impl.RuleWeightLogicFilter;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Before;
@@ -51,7 +51,7 @@ public class RaffleStrategyTest {
     public void test_performRaffle(){
         RaffleFactorEntity raffleFactorEntity = RaffleFactorEntity.builder()
                 .userId("xq")
-                .strategyId(10001L)
+                .strategyId(100001L)
                 .build();
         RaffleAwardEntity raffleAwardEntity = raffleStrategy.performRaffle(raffleFactorEntity);
 
@@ -63,7 +63,7 @@ public class RaffleStrategyTest {
     public void test_performRaffle_backlist(){
         RaffleFactorEntity raffleFactorEntity = RaffleFactorEntity.builder()
                 .userId("user001")
-                .strategyId(10001L)
+                .strategyId(100001L)
                 .build();
         RaffleAwardEntity raffleAwardEntity = raffleStrategy.performRaffle(raffleFactorEntity);
 

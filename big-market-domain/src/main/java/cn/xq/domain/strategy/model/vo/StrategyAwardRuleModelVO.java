@@ -1,6 +1,6 @@
 package cn.xq.domain.strategy.model.vo;
 
-import cn.xq.domain.strategy.service.rule.factory.DefaultLogicFactory;
+import cn.xq.domain.strategy.service.rule.filter.factory.DefaultLogicFactory;
 import cn.xq.types.common.Constants;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

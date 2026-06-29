@@ -1,4 +1,4 @@
-package cn.xq.domain.strategy.service.rule;
+package cn.xq.domain.strategy.service.rule.filter;
 
 import cn.xq.domain.strategy.model.entity.RuleActionEntity;
 import cn.xq.domain.strategy.model.entity.RuleMatterEntity;

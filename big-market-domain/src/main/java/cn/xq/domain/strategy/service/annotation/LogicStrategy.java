@@ -1,6 +1,6 @@
 package cn.xq.domain.strategy.service.annotation;
 
-import cn.xq.domain.strategy.service.rule.factory.DefaultLogicFactory;
+import cn.xq.domain.strategy.service.rule.filter.factory.DefaultLogicFactory;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -14,5 +14,5 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface LogicStrategy {
 
-    DefaultLogicFactory.LogicModel logicMode();
+    cn.xq.domain.strategy.service.rule.filter.factory.DefaultLogicFactory.LogicModel logicMode();
 }

@@ -1,12 +1,12 @@
-package cn.xq.domain.strategy.service.rule.impl;
+package cn.xq.domain.strategy.service.rule.filter.impl;
 
 import cn.xq.domain.strategy.model.entity.RuleActionEntity;
 import cn.xq.domain.strategy.model.entity.RuleMatterEntity;
 import cn.xq.domain.strategy.model.vo.RuleLogicCheckTypeVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.annotation.LogicStrategy;
-import cn.xq.domain.strategy.service.rule.ILogicFilter;
-import cn.xq.domain.strategy.service.rule.factory.DefaultLogicFactory;
+import cn.xq.domain.strategy.service.rule.filter.ILogicFilter;
+import cn.xq.domain.strategy.service.rule.filter.factory.DefaultLogicFactory;
 import cn.xq.types.common.Constants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -19,7 +19,7 @@ import javax.annotation.Resource;
 @Slf4j
 @Component
 @LogicStrategy(logicMode = DefaultLogicFactory.LogicModel.RULE_BLACKLIST)
-public class RuleBackListLogicFilter implements ILogicFilter<RuleActionEntity.RaffleBeforeEntity> {
+public class RuleBlackListLogicFilter implements ILogicFilter<RuleActionEntity.RaffleBeforeEntity> {
 
     @Resource
     private IStrategyRepository repository;

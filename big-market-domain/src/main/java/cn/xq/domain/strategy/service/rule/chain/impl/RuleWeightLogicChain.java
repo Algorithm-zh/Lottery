@@ -1,12 +1,10 @@
-package cn.xq.domain.strategy.service.rule.impl;
+package cn.xq.domain.strategy.service.rule.chain.impl;
 
 import cn.xq.domain.strategy.model.entity.RuleActionEntity;
-import cn.xq.domain.strategy.model.entity.RuleMatterEntity;
 import cn.xq.domain.strategy.model.vo.RuleLogicCheckTypeVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
-import cn.xq.domain.strategy.service.annotation.LogicStrategy;
-import cn.xq.domain.strategy.service.rule.ILogicFilter;
-import cn.xq.domain.strategy.service.rule.factory.DefaultLogicFactory;
+import cn.xq.domain.strategy.service.armory.IStrategyDispatch;
+import cn.xq.domain.strategy.service.rule.chain.AbstractLogicChain;
 import cn.xq.types.common.Constants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -19,41 +17,36 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @description: 权重逻辑过滤
+ * @description: 权重
  */
 @Slf4j
-@Component
-@LogicStrategy(logicMode = DefaultLogicFactory.LogicModel.RULE_WIGHT)
-public class RuleWeightLogicFilter implements ILogicFilter<RuleActionEntity.RaffleBeforeEntity> {
+@Component("rule_weight") //加名字(bean的名称)，和数据库里的名称对应上
+public class RuleWeightLogicChain extends AbstractLogicChain {
 
     @Resource
     private IStrategyRepository repository;
 
-    private Long userScore = 4500L;
+    @Resource
+    private IStrategyDispatch strategyDispatch;
+
+    public Long userScore = 0L;
+
 
     /**
      * 权重逻辑过滤
      * 1. 权重规则格式:4000:102,103,104,105 5000:102,103,104,105,106,107 6000:102,103,104,105,106,107,108,109
      * 2. 解析数据格式，判断哪个范围符合用户的特定抽奖范围
-     *
-     * @param ruleMatterEntity 规则物料
-     * @return 过滤结果
      */
     @Override
-    public RuleActionEntity<RuleActionEntity.RaffleBeforeEntity> filter(RuleMatterEntity ruleMatterEntity) {
-        log.info("规则过滤-权重范围 userId:{} strategyId:{} ruleModel:{}", ruleMatterEntity.getUserId(), ruleMatterEntity.getStrategyId(), ruleMatterEntity.getRuleModel());
+    public Integer logic(String userId, Long strategyId) {
+        log.info("抽奖责任链-权重开始 userId:{} strategyId:{} ruleModel:{}", userId, strategyId, ruleModel());
 
-        String userId = ruleMatterEntity.getUserId();
-        Long strategyId = ruleMatterEntity.getStrategyId();
-        String ruleValue = repository.queryStrategyRuleValue(strategyId, ruleMatterEntity.getAwardId(), ruleMatterEntity.getRuleModel());
+        String ruleValue = repository.queryStrategyRuleValue(strategyId, ruleModel());
 
         // 1.根据用户ID查询用户抽奖消耗的积分制，本版本先写死，后续从数据库里查
         Map<Long, String> analyticalValueGroup = getAnalyticalValue(ruleValue);
         if(null == analyticalValueGroup || analyticalValueGroup.isEmpty()){
-            return RuleActionEntity.<RuleActionEntity.RaffleBeforeEntity>builder()
-                    .code(RuleLogicCheckTypeVO.ALLOW.getCode())
-                    .info(RuleLogicCheckTypeVO.ALLOW.getInfo())
-                    .build();
+            return null;
         }
 
         // 2.转换keys值，并默认排序
@@ -66,24 +59,20 @@ public class RuleWeightLogicFilter implements ILogicFilter<RuleActionEntity.Raff
                 .findFirst()
                 .orElse(null);
 
-        // 不为空，接管
         if(null != nextValue){
-            return RuleActionEntity.<RuleActionEntity.RaffleBeforeEntity>builder()
-                    .data(RuleActionEntity.RaffleBeforeEntity.builder()
-                            .strategyId(strategyId)
-                            .ruleWeightValueKey(analyticalValueGroup.get(nextValue))
-                            .build())
-                    .ruleModel(DefaultLogicFactory.LogicModel.RULE_WIGHT.getCode())
-                    .code(RuleLogicCheckTypeVO.TAKE_OVER.getCode())
-                    .info(RuleLogicCheckTypeVO.TAKE_OVER.getInfo())
-                    .build();
+            Integer awardId = strategyDispatch.getRandomAwardId(strategyId, analyticalValueGroup.get(nextValue));
+            log.info("抽奖责任链-权重接管 userId: {} strategyId: {} ruleModel: {} awardId: {}", userId, strategyId, ruleModel(), awardId);
+            return awardId;
         }
 
-        // 为空，直接放行
-        return RuleActionEntity.<RuleActionEntity.RaffleBeforeEntity>builder()
-                .code(RuleLogicCheckTypeVO.ALLOW.getCode())
-                .info(RuleLogicCheckTypeVO.ALLOW.getInfo())
-                .build();
+        // 4.过滤其它责任链
+        log.info("抽奖责任链-权重放行 userId: {} strategyId: {} ruleModel: {}", userId, strategyId, ruleModel());
+        return next().logic(userId, strategyId);
+    }
+
+    @Override
+    protected String ruleModel() {
+        return "rule_weight";
     }
 
     private Map<Long, String> getAnalyticalValue(String ruleValue){
