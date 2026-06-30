@@ -93,6 +93,10 @@
             <artifactId>big-market-infrastructure</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>cn.xq</groupId>
+            <artifactId>big-market-infrastructure</artifactId>
+        </dependency>
 
     </dependencies>
 

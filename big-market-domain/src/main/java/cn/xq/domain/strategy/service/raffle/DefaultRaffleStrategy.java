@@ -1,24 +1,17 @@
 package cn.xq.domain.strategy.service.raffle;
 
-import cn.xq.domain.strategy.model.entity.RaffleFactorEntity;
-import cn.xq.domain.strategy.model.entity.RuleActionEntity;
-import cn.xq.domain.strategy.model.entity.RuleMatterEntity;
-import cn.xq.domain.strategy.model.vo.RuleLogicCheckTypeVO;
+import cn.xq.domain.strategy.model.vo.RuleTreeVO;
+import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.AbstractRaffleStrategy;
 import cn.xq.domain.strategy.service.armory.IStrategyDispatch;
+import cn.xq.domain.strategy.service.rule.chain.ILogicChain;
 import cn.xq.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
-import cn.xq.domain.strategy.service.rule.filter.ILogicFilter;
-import cn.xq.domain.strategy.service.rule.filter.factory.DefaultLogicFactory;
+import cn.xq.domain.strategy.service.rule.tree.factory.DefaultTreeFactory;
+import cn.xq.domain.strategy.service.rule.tree.factory.engine.IDecisionTreeEngine;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * @description: TODO
@@ -27,36 +20,31 @@ import java.util.stream.Collectors;
 @Service
 public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
 
-    @Resource
-    private DefaultLogicFactory logicFactory;
-
-    public DefaultRaffleStrategy(IStrategyRepository repository, IStrategyDispatch strategyDispatch, DefaultChainFactory defaultChainFactory) {
-        super(repository, strategyDispatch, defaultChainFactory);
+    public DefaultRaffleStrategy(DefaultTreeFactory defaultTreeFactory, DefaultChainFactory defaultChainFactory, IStrategyDispatch strategyDispatch, IStrategyRepository repository) {
+        super(defaultTreeFactory, defaultChainFactory, strategyDispatch, repository);
     }
-
 
     @Override
-    protected RuleActionEntity<RuleActionEntity.RaffleCenterEntity> doCheckRaffleCenterLogic(RaffleFactorEntity raffleFactorEntity, String... logics) {
-        if(logics == null || 0 == logics.length)return RuleActionEntity.<RuleActionEntity.RaffleCenterEntity>builder()
-                .code(RuleLogicCheckTypeVO.ALLOW.getCode())
-                .info(RuleLogicCheckTypeVO.ALLOW.getInfo())
-                .build();
-
-        Map<String, ILogicFilter<RuleActionEntity.RaffleCenterEntity>> logicFilterGroup = logicFactory.openLogicFilter();
-
-        RuleActionEntity<RuleActionEntity.RaffleCenterEntity> ruleActionEntity = null;
-        for (String ruleModel : logics) {
-            ILogicFilter<RuleActionEntity.RaffleCenterEntity> logicFilter = logicFilterGroup.get(ruleModel);
-            RuleMatterEntity ruleMatterEntity = new RuleMatterEntity();
-            ruleMatterEntity.setUserId(raffleFactorEntity.getUserId());
-            ruleMatterEntity.setStrategyId(raffleFactorEntity.getStrategyId());
-            ruleMatterEntity.setAwardId(raffleFactorEntity.getAwardId());
-            ruleMatterEntity.setRuleModel(ruleModel);
-            ruleActionEntity = logicFilter.filter(ruleMatterEntity);
-            // 非放行结果则顺序过滤
-            log.info("抽奖中规则过滤-{} userId:{} strategyId:{} ruleModel:{}", ruleModel, ruleMatterEntity.getUserId(), ruleMatterEntity.getStrategyId(), ruleMatterEntity.getRuleModel());
-            if(!RuleLogicCheckTypeVO.ALLOW.getCode().equals(ruleActionEntity.getCode()))return ruleActionEntity;
-        }
-        return ruleActionEntity;
+    public DefaultChainFactory.StrategyAwardVO raffleLogicChain(String userId, Long strategyId) {
+        ILogicChain logicChain = defaultChainFactory.openLogicChain(strategyId);
+        return logicChain.logic(userId, strategyId);
     }
+
+    @Override
+    public DefaultTreeFactory.StrategyAwardVO raffleLogicTree(String userId, Long strategyId, Integer awardId) {
+        StrategyAwardRuleModelVO strategyAwardRuleModelVO = repository.queryStrategyAwardRuleModel(strategyId, awardId);
+        if(null == strategyAwardRuleModelVO){
+            // 没配规则，直接返回奖品
+            return DefaultTreeFactory.StrategyAwardVO.builder()
+                    .awardId(awardId).build();
+        }
+        // 查规则树
+        RuleTreeVO ruleTreeVO = repository.queryRuleTreeVOByTreeId(strategyAwardRuleModelVO.getRuleModels());
+        if(null == ruleTreeVO){
+            throw new RuntimeException("存在抽奖策略配置的规则模型 key，未在库表rule_tree、rule_tree_node、rule_tree_line 配置对应规则树信息");
+        }
+        IDecisionTreeEngine treeEngine = defaultTreeFactory.openLogiceTree(ruleTreeVO);
+        return treeEngine.process(userId, strategyId, awardId);
+    }
+
 }

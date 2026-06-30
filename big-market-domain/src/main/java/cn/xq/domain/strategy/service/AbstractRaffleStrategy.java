@@ -2,13 +2,10 @@ package cn.xq.domain.strategy.service;
 
 import cn.xq.domain.strategy.model.entity.RaffleAwardEntity;
 import cn.xq.domain.strategy.model.entity.RaffleFactorEntity;
-import cn.xq.domain.strategy.model.entity.RuleActionEntity;
-import cn.xq.domain.strategy.model.vo.RuleLogicCheckTypeVO;
-import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.armory.IStrategyDispatch;
-import cn.xq.domain.strategy.service.rule.chain.ILogicChain;
 import cn.xq.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
+import cn.xq.domain.strategy.service.rule.tree.factory.DefaultTreeFactory;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
 import lombok.extern.slf4j.Slf4j;
@@ -26,12 +23,15 @@ public abstract class AbstractRaffleStrategy implements IRaffleStrategy {
     // 策略调度服务 -》 只负责抽奖处理，通过新增接口的方式，隔离职责，不需要使用方关心或者调用抽奖的初始化
     protected IStrategyDispatch strategyDispatch;
 
-    private DefaultChainFactory defaultChainFactory;
+    protected final DefaultChainFactory defaultChainFactory;
 
-    public AbstractRaffleStrategy(IStrategyRepository repository, IStrategyDispatch strategyDispatch, DefaultChainFactory defaultChainFactory) {
-        this.repository = repository;
-        this.strategyDispatch = strategyDispatch;
+    protected final DefaultTreeFactory defaultTreeFactory;
+
+    public AbstractRaffleStrategy(DefaultTreeFactory defaultTreeFactory, DefaultChainFactory defaultChainFactory, IStrategyDispatch strategyDispatch, IStrategyRepository repository) {
+        this.defaultTreeFactory = defaultTreeFactory;
         this.defaultChainFactory = defaultChainFactory;
+        this.strategyDispatch = strategyDispatch;
+        this.repository = repository;
     }
 
     @Override
@@ -43,35 +43,42 @@ public abstract class AbstractRaffleStrategy implements IRaffleStrategy {
             throw new AppException(ResponseCode.ILLEGAL_PARAMETER.getCode(), ResponseCode.ILLEGAL_PARAMETER.getInfo());
         }
 
-        // 2.责任链处理抽奖 - 前置规则的责任链处理
-        ILogicChain logicChain = defaultChainFactory.openLogicChain(strategyId);
-
-        // 3.通过责任链获得奖品ID
-        Integer awardId = logicChain.logic(userId, strategyId);
-
-        // 4.查询奖品规则「抽奖中（拿到奖品ID时，过滤规则）、抽奖后（扣减完奖品库存后过滤，抽奖中拦截和无库存则走兜底）」
-        StrategyAwardRuleModelVO strategyAwardRuleModelVO = repository.queryStrategyAwardRuleModel(strategyId, awardId);
-
-        // 5.抽奖中 - 规则过滤
-        RuleActionEntity<RuleActionEntity.RaffleCenterEntity> ruleActionCenterEntity = this.doCheckRaffleCenterLogic(RaffleFactorEntity.builder()
-                .userId(userId)
-                .strategyId(strategyId)
-                .awardId(awardId)
-                .build(), strategyAwardRuleModelVO.raffleCenterRuleModelList());
-
-        // 看其是否被接管
-        if(RuleLogicCheckTypeVO.TAKE_OVER.getCode().equals(ruleActionCenterEntity.getCode())){
-            log.info("【临时日志】 中奖中规则拦截，通过抽奖后规则 rule_luck_award 走兜底奖励");
+        // 2.责任链抽奖计算【这步拿到的是初步的抽奖ID，之后需要根据ID处理抽奖】 注意；黑名单、权重等非默认抽奖的ijie返回抽奖结果
+        DefaultChainFactory.StrategyAwardVO chainStrategyAwardVO = raffleLogicChain(userId, strategyId);
+        log.info("抽奖策略计算-责任链 userId: {} strategyId: {} ruleModel: {} awardId: {}", userId, strategyId, chainStrategyAwardVO.getLogicModel(), chainStrategyAwardVO.getAwardId());
+        if(!DefaultChainFactory.LogicModel.RULE_DEFAULT.getCode().equals(chainStrategyAwardVO.getLogicModel())){
             return RaffleAwardEntity.builder()
-                    .awardDesc("中奖中规则拦截，通过抽奖后规则 rule_luck_award 走兜底奖励")
+                    .awardId(chainStrategyAwardVO.getAwardId())
                     .build();
         }
 
+        // 3.规则树抽奖过滤【奖品ID，会根据抽奖次数判断、库存判断、兜底返回最终的可获得奖品信息】
+        DefaultTreeFactory.StrategyAwardVO treeStrategyAwardVO = raffleLogicTree(userId, strategyId, chainStrategyAwardVO.getAwardId());
+        log.info("抽奖策略计算-规则树 userId: {} strategyId: {} awardId: {} awardValue :{}", userId, strategyId, treeStrategyAwardVO.getAwardId(), treeStrategyAwardVO.getAwardRuleValue());
+
+
         return RaffleAwardEntity.builder()
-                .awardId(awardId)
+                .awardId(treeStrategyAwardVO.getAwardId())
+                .awardConfig(treeStrategyAwardVO.getAwardRuleValue())
                 .build();
     }
 
 
-    protected abstract RuleActionEntity<RuleActionEntity.RaffleCenterEntity> doCheckRaffleCenterLogic(RaffleFactorEntity raffleFactorEntity, String ...logics);
+    /**
+     * 抽奖计算， 责任链抽象方法
+     * @param userId
+     * @param strategyId
+     * @return 奖品ID
+     */
+    public abstract DefaultChainFactory.StrategyAwardVO raffleLogicChain(String userId, Long strategyId);
+
+    /**
+     * 抽奖结果过滤， 决策树抽象方法
+     * @param userId
+     * @param strategyId
+     * @param awardId
+     * @return 奖品ID
+     */
+    public abstract DefaultTreeFactory.StrategyAwardVO raffleLogicTree(String userId, Long strategyId, Integer awardId);
+
 }

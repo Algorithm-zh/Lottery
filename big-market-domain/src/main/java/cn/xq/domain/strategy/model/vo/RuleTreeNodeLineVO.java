@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class RuleTreeNodeLineVO {
 
     /** 规则树ID*/
-    private Integer treeId;
+    private String treeId;
 
     /** 规则key节点from*/
     private String ruleNodeFrom;

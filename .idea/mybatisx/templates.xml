@@ -15,8 +15,8 @@
             <option name="ignoreFieldSuffix" value="" />
             <option name="ignoreTablePrefix" value="" />
             <option name="ignoreTableSuffix" value="" />
-            <option name="moduleName" value="big-market-app" />
-            <option name="modulePath" value="$PROJECT_DIR$/big-market-app" />
+            <option name="moduleName" value="big-market-domain" />
+            <option name="modulePath" value="$PROJECT_DIR$/big-market-domain" />
             <option name="moduleUIInfoList">
               <list>
                 <ModuleInfoGo>
@@ -26,7 +26,7 @@
                   <option name="encoding" value="${domain.encoding}" />
                   <option name="fileName" value="${domain.fileName}ServiceImpl" />
                   <option name="fileNameWithSuffix" value="${domain.fileName}ServiceImpl.java" />
-                  <option name="modulePath" value="$PROJECT_DIR$/big-market-app" />
+                  <option name="modulePath" value="$PROJECT_DIR$/big-market-domain" />
                   <option name="packageName" value="${domain.basePackage}.service.impl" />
                 </ModuleInfoGo>
                 <ModuleInfoGo>
@@ -36,7 +36,7 @@
                   <option name="encoding" value="${domain.encoding}" />
                   <option name="fileName" value="${domain.fileName}Mapper" />
                   <option name="fileNameWithSuffix" value="${domain.fileName}Mapper.java" />
-                  <option name="modulePath" value="$PROJECT_DIR$/big-market-app" />
+                  <option name="modulePath" value="$PROJECT_DIR$/big-market-domain" />
                   <option name="packageName" value="${domain.basePackage}.mapper" />
                 </ModuleInfoGo>
                 <ModuleInfoGo>
@@ -46,7 +46,7 @@
                   <option name="encoding" value="${domain.encoding}" />
                   <option name="fileName" value="${domain.fileName}Service" />
                   <option name="fileNameWithSuffix" value="${domain.fileName}Service.java" />
-                  <option name="modulePath" value="$PROJECT_DIR$/big-market-app" />
+                  <option name="modulePath" value="$PROJECT_DIR$/big-market-domain" />
                   <option name="packageName" value="${domain.basePackage}.service" />
                 </ModuleInfoGo>
                 <ModuleInfoGo>
@@ -56,28 +56,29 @@
                   <option name="encoding" value="${domain.encoding}" />
                   <option name="fileName" value="${domain.fileName}Mapper" />
                   <option name="fileNameWithSuffix" value="${domain.fileName}Mapper.xml" />
-                  <option name="modulePath" value="$PROJECT_DIR$/big-market-app" />
+                  <option name="modulePath" value="$PROJECT_DIR$/big-market-domain" />
                   <option name="packageName" value="${domain.basePackage}.mapper" />
                 </ModuleInfoGo>
               </list>
             </option>
+            <option name="needsComment" value="true" />
             <option name="needsModel" value="false" />
             <option name="relativePackage" value="domain" />
             <option name="superClass" value="" />
             <option name="tableUIInfoList">
               <list>
                 <TableUIInfo>
-                  <option name="className" value="StrategyRule" />
-                  <option name="tableName" value="strategy_rule" />
+                  <option name="className" value="RuleTreeNodeLine" />
+                  <option name="tableName" value="rule_tree_node_line" />
                 </TableUIInfo>
               </list>
             </option>
-            <option name="templatesName" value="mybatis-plus3" />
+            <option name="templatesName" value="mybatis-plus2" />
           </GenerateConfig>
         </option>
-        <option name="moduleName" value="big-market-app" />
+        <option name="moduleName" value="big-market-domain" />
         <option name="projectPath" value="$PROJECT_DIR$" />
-        <option name="templateName" value="mybatis-plus3" />
+        <option name="templateName" value="mybatis-plus2" />
       </TemplateContext>
     </option>
   </component>

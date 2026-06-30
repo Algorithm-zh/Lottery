@@ -2,6 +2,7 @@ package cn.xq.domain.strategy.service.rule.chain.impl;
 
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.rule.chain.AbstractLogicChain;
+import cn.xq.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
 import cn.xq.types.common.Constants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -19,7 +20,7 @@ public class BlackListLogicChain extends AbstractLogicChain {
     private IStrategyRepository repository;
 
     @Override
-    public Integer logic(String userId, Long srategyId) {
+    public DefaultChainFactory.StrategyAwardVO logic(String userId, Long srategyId) {
         log.info("抽奖责任链-黑名单开始 userId: {} strategyId: {} ruleModel: {}", userId, srategyId, ruleModel());
         String ruleValue = repository.queryStrategyRuleValue(srategyId, ruleModel());
         String[] splitRuleValue = ruleValue.split(Constants.COLON);//100:user001,user002,user003
@@ -31,7 +32,10 @@ public class BlackListLogicChain extends AbstractLogicChain {
         for (String userBlackId : userBlackIds) {
             if(userBlackId.equals(userId)){
                 log.info("抽奖责任链-黑名单接管 userId: {} strategyId: {} ruleModel: {} awardId: {}", userId, srategyId, ruleModel(), awardId);
-                return awardId;
+                return DefaultChainFactory.StrategyAwardVO.builder()
+                        .awardId(awardId)
+                        .logicModel(ruleModel())
+                        .build();
             }
         }
         // 继续过滤其它责任链
@@ -41,6 +45,6 @@ public class BlackListLogicChain extends AbstractLogicChain {
 
     @Override
     protected String ruleModel() {
-        return "rule_blacklist";
+        return DefaultChainFactory.LogicModel.RULE_BLACKLIST.getCode();
     }
 }

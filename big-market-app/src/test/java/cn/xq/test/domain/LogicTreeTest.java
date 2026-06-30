@@ -38,14 +38,14 @@ public class LogicTreeTest {
     public void test_tree_rule(){
         // 1. 构建主规则节点：rule_lock (锁/门槛规则)
         RuleTreeNodeVO rule_lock = RuleTreeNodeVO.builder()
-                .treeId(100000001)
+                .treeId(String.valueOf(100000001))
                 .ruleKey("rule_lock")
                 .ruleDesc("限定用户已完成N次抽奖后解锁")
                 .ruleValue("1")
                 .treeNodeLineVOList(new ArrayList<RuleTreeNodeLineVO>() {{
                     // 分支 1: 如果满足条件 (EQUAL)，则接管流程 (TAKE_OVER) -> 去往 rule_luck_award
                     add(RuleTreeNodeLineVO.builder()
-                            .treeId(100000001)
+                            .treeId(String.valueOf(100000001))
                             .ruleNodeFrom("rule_lock")
                             .ruleNodeTo("rule_luck_award")
                             .ruleLimitType(RuleLimitTypeVO.EQUAL)
@@ -55,7 +55,7 @@ public class LogicTreeTest {
                     // 分支 2: 如果不满足条件 (EQUAL - 这里的逻辑可能是指命中了"不通过"的逻辑)，则放行 (ALLOW) -> 去往 rule_stock
                     // 注意：通常 TAKE_OVER 意味着中断并返回结果，ALLOW 意味着继续往下走
                     add(RuleTreeNodeLineVO.builder()
-                            .treeId(100000001)
+                            .treeId(String.valueOf(100000001))
                             .ruleNodeFrom("rule_lock")
                             .ruleNodeTo("rule_stock")
                             .ruleLimitType(RuleLimitTypeVO.EQUAL)
@@ -68,7 +68,7 @@ public class LogicTreeTest {
 
         // 2. 构建子规则节点：rule_luck_award (幸运奖规则)
         RuleTreeNodeVO rule_luck_award = RuleTreeNodeVO.builder()
-                .treeId(100000001)
+                .treeId(String.valueOf(100000001))
                 .ruleKey("rule_luck_award")
                 .ruleDesc("限定用户已完成N次抽奖后解锁") // 描述似乎复制自上面，实际可能是幸运奖逻辑
                 .ruleValue("1")
@@ -78,13 +78,13 @@ public class LogicTreeTest {
         // 1. 构建 rule_stock 节点 (库存处理规则)
         // 注意：这里有一个分支逻辑，如果满足条件(EQUAL)，则执行接管(TAKE_OVER)并指向 rule_luck_award
         RuleTreeNodeVO rule_stock = RuleTreeNodeVO.builder()
-                .treeId(100000001)
+                .treeId(String.valueOf(100000001))
                 .ruleKey("rule_stock")
                 .ruleDesc("库存处理规则")
                 .ruleValue(null) // 库存规则通常不需要硬编码值，可能从配置中心或数据库获取
                 .treeNodeLineVOList(new ArrayList<RuleTreeNodeLineVO>() {{
                     add(RuleTreeNodeLineVO.builder()
-                            .treeId(100000001)
+                            .treeId(String.valueOf(100000001))
                             .ruleNodeFrom("rule_stock")
                             .ruleNodeTo("rule_luck_award")
                             .ruleLimitType(RuleLimitTypeVO.EQUAL)
@@ -95,7 +95,7 @@ public class LogicTreeTest {
 
         // 2. 初始化规则树对象
         RuleTreeVO ruleTreeVO = new RuleTreeVO();
-        ruleTreeVO.setTreeId(100000001);
+        ruleTreeVO.setTreeId(String.valueOf(100000001));
         ruleTreeVO.setTreeName("决策树规则：增加dall-e-3画图模型");
         ruleTreeVO.setTreeDesc("决策树规则：增加dall-e-3画图模型");
 
@@ -113,7 +113,7 @@ public class LogicTreeTest {
 
 
         IDecisionTreeEngine treeEngine = defaultTreeFactory.openLogiceTree(ruleTreeVO);
-        DefaultTreeFactory.StrategyAwardData data = treeEngine.process("xq", 100000L, 1000);
+        DefaultTreeFactory.StrategyAwardVO data = treeEngine.process("xq", 100000L, 1000);
         log.info("测试结果：{}", JSON.toJSONString(data));
     }
 }

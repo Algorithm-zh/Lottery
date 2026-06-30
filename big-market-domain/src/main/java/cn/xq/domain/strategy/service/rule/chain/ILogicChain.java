@@ -1,5 +1,7 @@
 package cn.xq.domain.strategy.service.rule.chain;
 
+import cn.xq.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
+
 /**
  * @description: 责任链接口
  */
@@ -11,6 +13,6 @@ public interface ILogicChain extends ILogicChainArmory{
      * @param srategyId 策略ID
      * @return: 奖品ID
      */
-    Integer logic(String userId, Long srategyId);
+    DefaultChainFactory.StrategyAwardVO logic(String userId, Long srategyId);
 
 }
