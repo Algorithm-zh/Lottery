@@ -38,11 +38,12 @@ public class DecisionTreeEngine implements IDecisionTreeEngine {
         RuleTreeNodeVO ruleTreeNode = treeNodeMap.get(nextNode);
         while(null != nextNode){
             ILogicTreeNode logicTreeNode = logicTreeNodeGroup.get(ruleTreeNode.getRuleKey());
+            String ruleValue = ruleTreeNode.getRuleValue();
 
             // 过滤后得到实体对象
-            DefaultTreeFactory.TreeActionEntity logicEntity = logicTreeNode.logic(userId, strategyId, awardId);
+            DefaultTreeFactory.TreeActionEntity logicEntity = logicTreeNode.logic(userId, strategyId, awardId, ruleValue);
             RuleLogicCheckTypeVO ruleLogicCheckType = logicEntity.getRuleLogicCheckType();
-            strategyAwardData = logicEntity.getStrategyAwardData();
+            strategyAwardData = logicEntity.getStrategyAwardVO();
             log.info("决策树引擎【{}】，treeId: {}，node:{}，code:{}", ruleTreeVO.getTreeName(), ruleTreeVO.getTreeId(), nextNode, ruleLogicCheckType);
 
             nextNode = nextNode(ruleLogicCheckType.getCode(), ruleTreeNode.getTreeNodeLineVOList());
@@ -62,7 +63,8 @@ public class DecisionTreeEngine implements IDecisionTreeEngine {
                 return nodeLineVO.getRuleNodeTo();
             }
         }
-        throw new RuntimeException("决策树引擎，nextNode计算失败，未找到可执行节点！");
+//        throw new RuntimeException("决策树引擎，nextNode计算失败，未找到可执行节点！");
+        return null;
     }
 
 

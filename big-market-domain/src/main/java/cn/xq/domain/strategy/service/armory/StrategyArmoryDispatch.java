@@ -4,6 +4,7 @@ import cn.xq.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.xq.domain.strategy.model.entity.StrategyEntity;
 import cn.xq.domain.strategy.model.entity.StrategyRuleEntity;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
+import cn.xq.types.common.Constants;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
 import lombok.extern.slf4j.Slf4j;
@@ -34,18 +35,27 @@ public class StrategyArmoryDispatch implements IStrategyArmory, IStrategyDispatc
     public boolean assembleLotteryStrategy(Long strategyId) {
         // 1.查询策略配置
         List<StrategyAwardEntity> strategyAwardEntities = repository.queryStrategyAwardList(strategyId);
+
+        // 将库存装配到缓存里【用于decr扣减库存使用】
+        for(StrategyAwardEntity strategyAward : strategyAwardEntities){
+            Integer awardId = strategyAward.getAwardId();
+            Integer awardCount = strategyAward.getAwardCount();
+            cacheStrategyAwardCount(strategyId, awardId, awardCount);
+        }
+
         log.info("策略ID：{} - 策略奖品列表：{}", strategyId, strategyAwardEntities);
 
+        // 3.1 默认装配配置【全量抽奖概率】
         assembleLotteryStrategy(String.valueOf(strategyId), strategyAwardEntities);
 
-        // 2.权重策略配置 - 适用于rule_weight权重规则配置
+        // 3.2.权重策略配置 - 适用于rule_weight权重规则配置
         StrategyEntity strategyEntity = repository.queryStrategyEntityByStrategyId(strategyId);
         String ruleWeight = strategyEntity.getRuleWeight();//一个活动有一个权重规则
         if(null == ruleWeight){//空代表没有配置权重
             return true;
         }
 
-        // 3.查询策略规则实体
+        // 4.查询策略规则实体
         StrategyRuleEntity strategyRuleEntity = repository.queryStrategyRule(strategyId, ruleWeight);
         if(null == strategyRuleEntity){
             throw new AppException(ResponseCode.STRATEGY_RULE_WEIGHT_IS_NULL.getCode(), ResponseCode.STRATEGY_RULE_WEIGHT_IS_NULL.getInfo());
@@ -63,6 +73,11 @@ public class StrategyArmoryDispatch implements IStrategyArmory, IStrategyDispatc
         }
 
         return true;
+    }
+
+    private void cacheStrategyAwardCount(Long strategyId, Integer awardId, Integer awardCount) {
+        String cacheKey = Constants.RedisKey.STRATEGY_AWARD_COUNT_KEY + strategyId + Constants.UNDERLINE + awardId;
+        repository.cacheStrategyAwardCount(cacheKey, awardCount);
     }
 
     private void assembleLotteryStrategy(String key, List<StrategyAwardEntity> strategyAwardEntities){
@@ -128,5 +143,11 @@ public class StrategyArmoryDispatch implements IStrategyArmory, IStrategyDispatc
         int rateRange = repository.getRateRange(key);
         // 根据范围随机生成值
         return repository.getStrategyAwardAssemble(key, new SecureRandom().nextInt(rateRange));
+    }
+
+    @Override
+    public Boolean subtractionAwardStock(Long strategyId, Integer awardId) {
+        String cacheKey = Constants.RedisKey.STRATEGY_AWARD_COUNT_KEY + strategyId + Constants.UNDERLINE + awardId;
+        return repository.subtractionAwardStock(cacheKey);
     }
 }

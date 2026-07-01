@@ -9,6 +9,7 @@ import cn.xq.domain.strategy.model.vo.RuleTreeNodeLineVO;
 import cn.xq.domain.strategy.model.vo.RuleTreeNodeVO;
 import cn.xq.domain.strategy.model.vo.RuleTreeVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
+import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.infrastructure.persistent.dao.IRuleTreeDao;
 import cn.xq.infrastructure.persistent.dao.IRuleTreeNodeDao;
@@ -25,6 +26,8 @@ import cn.xq.infrastructure.persistent.po.StrategyRule;
 import cn.xq.infrastructure.persistent.redis.IRedisService;
 import cn.xq.types.common.Constants;
 import lombok.extern.slf4j.Slf4j;
+import org.redisson.api.RBlockingQueue;
+import org.redisson.api.RDelayedQueue;
 import org.redisson.api.RMap;
 import org.springframework.stereotype.Repository;
 
@@ -35,6 +38,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @description: 策略仓储实现
@@ -240,6 +244,51 @@ public class StrategyRepository implements IStrategyRepository {
         redisService.setValue(cacheKey, ruleTreeVO);//后续可以考虑以活动过期时间为缓存时间
 
         return ruleTreeVO;
+    }
+
+    @Override
+    public void cacheStrategyAwardCount(String cacheKey, Integer awardCount) {
+        if(redisService.isExists(cacheKey))return;
+        redisService.setAtomicLong(cacheKey, awardCount);
+    }
+
+    @Override
+    public Boolean subtractionAwardStock(String cacheKey) {
+        long surplus = redisService.decr(cacheKey);//得到剩余库存
+        if(surplus < 0){
+            redisService.setValue(cacheKey, 0);
+            return false;
+        }
+        String lockKey = cacheKey + Constants.UNDERLINE + surplus;
+        Boolean lock = redisService.setNx(lockKey);
+        if(!lock){
+            log.error("策略奖品库存加锁失败 {}", lockKey);
+        }
+        return lock;
+    }
+
+    @Override
+    public void awardStockConsumeSendQueue(StrategyAwardStockKeyVO strategyAwardStockKeyVO) {
+        String cacheKey = Constants.RedisKey.STRATEGY_AWARD_COUNT_QUEUE_KEY;
+        RBlockingQueue<Object> blockingQueue = redisService.getBlockingQueue(cacheKey);
+        RDelayedQueue<Object> delayedQueue = redisService.getDelayedQueue(blockingQueue);
+        //3秒之后加入到队列里, 让下游消费慢一点
+        delayedQueue.offer(strategyAwardStockKeyVO, 3, TimeUnit.SECONDS);
+    }
+
+    @Override
+    public StrategyAwardStockKeyVO takeQueueValue() {
+        String cacheKey = Constants.RedisKey.STRATEGY_AWARD_COUNT_QUEUE_KEY;
+        RBlockingQueue<StrategyAwardStockKeyVO> destinationQueue = redisService.getBlockingQueue(cacheKey);
+        return destinationQueue.poll();
+    }
+
+    @Override
+    public void updateStrategyAwardStock(Long strategyId, Integer awardId) {
+        StrategyAward strategyAward = new StrategyAward();
+        strategyAward.setStrategyId(strategyId);
+        strategyAward.setAwardId(awardId);
+        strategyAwardDao.updateStrategyAwardStock(strategyAward);
     }
 
 }

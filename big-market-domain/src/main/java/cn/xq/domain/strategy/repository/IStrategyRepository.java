@@ -5,6 +5,7 @@ import cn.xq.domain.strategy.model.entity.StrategyEntity;
 import cn.xq.domain.strategy.model.entity.StrategyRuleEntity;
 import cn.xq.domain.strategy.model.vo.RuleTreeVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
+import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -36,4 +37,14 @@ public interface IStrategyRepository {
     StrategyAwardRuleModelVO queryStrategyAwardRuleModel(Long strategyId, Integer awardId);
 
     RuleTreeVO queryRuleTreeVOByTreeId(String treeId);
+
+    void cacheStrategyAwardCount(String cacheKey, Integer awardCount);
+
+    Boolean subtractionAwardStock(String cacheKey);
+
+    void awardStockConsumeSendQueue(StrategyAwardStockKeyVO build);
+
+    StrategyAwardStockKeyVO takeQueueValue();
+
+    void updateStrategyAwardStock(Long strategyId, Integer awardId);
 }

@@ -21,4 +21,14 @@ public interface IStrategyDispatch {
      * @return 奖品ID
      */
     Integer getRandomAwardId(Long strategyId, String ruleWeightValue);
+
+
+    /**
+     * 扣减奖品库存
+     *
+     * @param strategyId 策略ID
+     * @param awardId 奖品ID
+     * @return 扣减结果
+     */
+    Boolean subtractionAwardStock(Long strategyId, Integer awardId);
 }

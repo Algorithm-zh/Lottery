@@ -243,4 +243,28 @@ public interface IRedisService {
      */
     <T> RBloomFilter<T> getBloomFilter(String key);
 
+    /**
+     * 原子计数器
+     *
+     * @param key 键
+     * @return 值
+     */
+    Long getAtomicLong(String key);
+
+    /**
+     * 设置原子计数器
+     *
+     * @param key 缓存key
+     * @param awardCount 缓存值
+     */
+    void setAtomicLong(String key, Integer awardCount);
+
+    /**
+     * 获取分布式锁
+     *
+     * @param key 锁key
+     * @return 锁
+     */
+    Boolean setNx(String key);
+
 }

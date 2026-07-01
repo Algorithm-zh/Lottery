@@ -2,6 +2,7 @@ package cn.xq.domain.strategy.service.raffle;
 
 import cn.xq.domain.strategy.model.vo.RuleTreeVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
+import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.AbstractRaffleStrategy;
 import cn.xq.domain.strategy.service.armory.IStrategyDispatch;
@@ -47,4 +48,14 @@ public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
         return treeEngine.process(userId, strategyId, awardId);
     }
 
+    @Override
+    public StrategyAwardStockKeyVO takeQueueValue() throws InterruptedException {
+        return repository.takeQueueValue();
+    }
+
+    @Override
+    public void updateStrategyAwardStock(Long strategyId, Integer awardId) {
+        //更新数据库
+        repository.updateStrategyAwardStock(strategyId, awardId);
+    }
 }

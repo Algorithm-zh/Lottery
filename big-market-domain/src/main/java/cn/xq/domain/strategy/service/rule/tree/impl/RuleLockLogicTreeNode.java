@@ -12,10 +12,30 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component("rule_lock")
 public class RuleLockLogicTreeNode implements ILogicTreeNode {
+
+    // 用户抽奖次数，后续需要从数据库里读取
+    private Long userRaffleCount = 10L;
+
     @Override
-    public DefaultTreeFactory.TreeActionEntity logic(String userId, Long strategyId, Integer awardId) {
+    public DefaultTreeFactory.TreeActionEntity logic(String userId, Long strategyId, Integer awardId, String ruleValue) {
+        log.info("规则过滤-次数锁 userId:{} strategyId:{} awardId:{}", userId, strategyId, awardId);
+        //规定的抽奖次数（达到这个抽奖次数可以解锁该奖品)
+        long raffleCount = 0L;
+        try{
+            raffleCount = Long.parseLong(ruleValue);
+        }catch (Exception e){
+            throw new RuntimeException("规则过滤-次数锁异常 ruleValue:" + ruleValue + " 配置不正确");
+        }
+        //用户抽奖次数大于等于规则限定，放行
+        if(userRaffleCount >= raffleCount){
+            return DefaultTreeFactory.TreeActionEntity.builder()
+                    .ruleLogicCheckType(RuleLogicCheckTypeVO.ALLOW)
+                    .build();
+        }
+
+        // 小于，规则拦截
         return DefaultTreeFactory.TreeActionEntity.builder()
-                .ruleLogicCheckType(RuleLogicCheckTypeVO.ALLOW)
+                .ruleLogicCheckType(RuleLogicCheckTypeVO.TAKE_OVER)
                 .build();
 
     }

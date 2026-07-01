@@ -4,6 +4,8 @@ import cn.xq.domain.strategy.model.entity.RaffleAwardEntity;
 import cn.xq.domain.strategy.model.entity.RaffleFactorEntity;
 import cn.xq.domain.strategy.service.IRaffleStrategy;
 import cn.xq.domain.strategy.service.armory.IStrategyArmory;
+import cn.xq.domain.strategy.service.rule.chain.impl.RuleWeightLogicChain;
+import cn.xq.domain.strategy.service.rule.tree.impl.RuleLockLogicTreeNode;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Before;
@@ -15,6 +17,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import javax.annotation.Resource;
+import java.util.concurrent.CountDownLatch;
 
 /**
  * @description: TODO
@@ -30,24 +33,35 @@ public class RaffleStrategyTest {
     @Resource
     private IRaffleStrategy raffleStrategy;
 
+    @Resource
+    private RuleWeightLogicChain ruleWeightLogicChain;
+
+    @Resource
+    private RuleLockLogicTreeNode ruleLockLogicTreeNode;
+
     @Before
     public void setUp(){
-        log.info("测试结果：{}", strategyArmory.assembleLotteryStrategy(100001L));
+//        log.info("测试结果：{}", strategyArmory.assembleLotteryStrategy(100001L));
 //        log.info("测试结果：{}", strategyArmory.assembleLotteryStrategy(100002L));
 //        log.info("测试结果：{}", strategyArmory.assembleLotteryStrategy(100003L));
         log.info("测试结果：{}", strategyArmory.assembleLotteryStrategy(100006L));
+        ReflectionTestUtils.setField(ruleWeightLogicChain, "userScore", 4900L);
+        ReflectionTestUtils.setField(ruleLockLogicTreeNode, "userRaffleCount", 10L);
     }
 
     @Test
-    public void test_performRaffle(){
-        RaffleFactorEntity raffleFactorEntity = RaffleFactorEntity.builder()
-                .userId("xq")
-                .strategyId(100006L)
-                .build();
-        RaffleAwardEntity raffleAwardEntity = raffleStrategy.performRaffle(raffleFactorEntity);
+    public void test_performRaffle() throws InterruptedException {
+        for (int i = 0; i < 3; i++) {
+            RaffleFactorEntity raffleFactorEntity = RaffleFactorEntity.builder()
+                    .userId("xq")
+                    .strategyId(100006L)
+                    .build();
+            RaffleAwardEntity raffleAwardEntity = raffleStrategy.performRaffle(raffleFactorEntity);
 
-        log.info("权重抽奖 请求参数：{}", JSON.toJSONString(raffleFactorEntity));
-        log.info("权重抽奖 测试结果：{}", JSON.toJSONString(raffleAwardEntity));
+            log.info("权重抽奖 请求参数：{}", JSON.toJSONString(raffleFactorEntity));
+            log.info("权重抽奖 测试结果：{}", JSON.toJSONString(raffleAwardEntity));
+        }
+        new CountDownLatch(1).await();
     }
 
     @Test

@@ -15,7 +15,7 @@ import org.apache.commons.lang3.StringUtils;
  * @description: 抽奖策略抽象类, 把一些通用的东西可以写到这里
  */
 @Slf4j
-public abstract class AbstractRaffleStrategy implements IRaffleStrategy {
+public abstract class AbstractRaffleStrategy implements IRaffleStrategy, IRaffleStock {
 
     // 策略仓储服务 -》 domain层像一个大厨，仓储层提供米面粮油
     protected IStrategyRepository repository;
