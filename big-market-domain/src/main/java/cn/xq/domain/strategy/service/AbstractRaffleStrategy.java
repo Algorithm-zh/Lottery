@@ -2,6 +2,7 @@ package cn.xq.domain.strategy.service;
 
 import cn.xq.domain.strategy.model.entity.RaffleAwardEntity;
 import cn.xq.domain.strategy.model.entity.RaffleFactorEntity;
+import cn.xq.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.armory.IStrategyDispatch;
 import cn.xq.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
@@ -15,7 +16,7 @@ import org.apache.commons.lang3.StringUtils;
  * @description: 抽奖策略抽象类, 把一些通用的东西可以写到这里
  */
 @Slf4j
-public abstract class AbstractRaffleStrategy implements IRaffleStrategy, IRaffleStock {
+public abstract class AbstractRaffleStrategy implements IRaffleStrategy {
 
     // 策略仓储服务 -》 domain层像一个大厨，仓储层提供米面粮油
     protected IStrategyRepository repository;
@@ -43,13 +44,12 @@ public abstract class AbstractRaffleStrategy implements IRaffleStrategy, IRaffle
             throw new AppException(ResponseCode.ILLEGAL_PARAMETER.getCode(), ResponseCode.ILLEGAL_PARAMETER.getInfo());
         }
 
-        // 2.责任链抽奖计算【这步拿到的是初步的抽奖ID，之后需要根据ID处理抽奖】 注意；黑名单、权重等非默认抽奖的ijie返回抽奖结果
+        // 2.责任链抽奖计算【这步拿到的是初步的抽奖ID，之后需要根据ID处理抽奖】 注意；黑名单、权重等非默认抽奖的直接返回抽奖结果
         DefaultChainFactory.StrategyAwardVO chainStrategyAwardVO = raffleLogicChain(userId, strategyId);
         log.info("抽奖策略计算-责任链 userId: {} strategyId: {} ruleModel: {} awardId: {}", userId, strategyId, chainStrategyAwardVO.getLogicModel(), chainStrategyAwardVO.getAwardId());
         if(!DefaultChainFactory.LogicModel.RULE_DEFAULT.getCode().equals(chainStrategyAwardVO.getLogicModel())){
-            return RaffleAwardEntity.builder()
-                    .awardId(chainStrategyAwardVO.getAwardId())
-                    .build();
+            // TODO awardConfig暂时为空，黑名单制定积分奖品，后续需要再库表里配置上对应的1积分值，并获取到
+            return buildRaffleAwardEntity(strategyId, chainStrategyAwardVO.getAwardId(), null);
         }
 
         // 3.规则树抽奖过滤【奖品ID，会根据抽奖次数判断、库存判断、兜底返回最终的可获得奖品信息】
@@ -57,9 +57,15 @@ public abstract class AbstractRaffleStrategy implements IRaffleStrategy, IRaffle
         log.info("抽奖策略计算-规则树 userId: {} strategyId: {} awardId: {} awardValue :{}", userId, strategyId, treeStrategyAwardVO.getAwardId(), treeStrategyAwardVO.getAwardRuleValue());
 
 
+        return buildRaffleAwardEntity(strategyId, treeStrategyAwardVO.getAwardId(), treeStrategyAwardVO.getAwardRuleValue());
+    }
+
+    private RaffleAwardEntity buildRaffleAwardEntity(Long strategyId, Integer awardId, String awardConfig){
+        StrategyAwardEntity strategyAward = repository.queryStrategyAwardEntity(strategyId, awardId);
         return RaffleAwardEntity.builder()
-                .awardId(treeStrategyAwardVO.getAwardId())
-                .awardConfig(treeStrategyAwardVO.getAwardRuleValue())
+                .awardId(awardId)
+                .awardConfig(awardConfig)
+                .sort(strategyAward.getSort())
                 .build();
     }
 

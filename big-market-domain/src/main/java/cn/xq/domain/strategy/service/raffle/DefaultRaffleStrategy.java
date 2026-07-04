@@ -1,10 +1,13 @@
 package cn.xq.domain.strategy.service.raffle;
 
+import cn.xq.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.xq.domain.strategy.model.vo.RuleTreeVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.AbstractRaffleStrategy;
+import cn.xq.domain.strategy.service.IRaffleAward;
+import cn.xq.domain.strategy.service.IRaffleStock;
 import cn.xq.domain.strategy.service.armory.IStrategyDispatch;
 import cn.xq.domain.strategy.service.rule.chain.ILogicChain;
 import cn.xq.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
@@ -13,13 +16,16 @@ import cn.xq.domain.strategy.service.rule.tree.factory.engine.IDecisionTreeEngin
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+import java.util.List;
+
 
 /**
  * @description: TODO
  */
 @Slf4j
 @Service
-public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
+public class DefaultRaffleStrategy extends AbstractRaffleStrategy implements IRaffleAward, IRaffleStock {
 
     public DefaultRaffleStrategy(DefaultTreeFactory defaultTreeFactory, DefaultChainFactory defaultChainFactory, IStrategyDispatch strategyDispatch, IStrategyRepository repository) {
         super(defaultTreeFactory, defaultChainFactory, strategyDispatch, repository);
@@ -57,5 +63,10 @@ public class DefaultRaffleStrategy extends AbstractRaffleStrategy {
     public void updateStrategyAwardStock(Long strategyId, Integer awardId) {
         //更新数据库
         repository.updateStrategyAwardStock(strategyId, awardId);
+    }
+
+    @Override
+    public List<StrategyAwardEntity> queryRaffleStrategyAwardList(Long strategyId) {
+        return repository.queryStrategyAwardList(strategyId);
     }
 }

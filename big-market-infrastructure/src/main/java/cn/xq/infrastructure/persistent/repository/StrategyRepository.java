@@ -25,6 +25,8 @@ import cn.xq.infrastructure.persistent.po.StrategyAward;
 import cn.xq.infrastructure.persistent.po.StrategyRule;
 import cn.xq.infrastructure.persistent.redis.IRedisService;
 import cn.xq.types.common.Constants;
+import cn.xq.types.enums.ResponseCode;
+import cn.xq.types.exception.AppException;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBlockingQueue;
 import org.redisson.api.RDelayedQueue;
@@ -71,7 +73,7 @@ public class StrategyRepository implements IStrategyRepository {
     @Override
     public List<StrategyAwardEntity> queryStrategyAwardList(Long strategyId) {
         // 1.先从redis读取数据
-        String cacheKey = Constants.RedisKey.STRATEGY_AWARD_KEY + strategyId;
+        String cacheKey = Constants.RedisKey.STRATEGY_AWARD_LIST_KEY + strategyId;
         List<StrategyAwardEntity> strategyAwardEntities = redisService.getValue(cacheKey);
 
         if(null != strategyAwardEntities && !strategyAwardEntities.isEmpty()){
@@ -88,8 +90,11 @@ public class StrategyRepository implements IStrategyRepository {
                         .strategyId(strategyAward.getStrategyId())
                         .awardId(strategyAward.getAwardId())
                         .awardCount(strategyAward.getAwardCount())
+                        .awardTitle(strategyAward.getAwardTitle())
+                        .awardSubTitle(strategyAward.getAwardSubtitle())
                         .awardCountSurplus(strategyAward.getAwardCountSurplus())
                         .awardRate(strategyAward.getAwardRate())
+                        .sort(strategyAward.getSort())
                         .build();
             strategyAwardEntities.add(strategyAwardEntity);
         }
@@ -118,7 +123,11 @@ public class StrategyRepository implements IStrategyRepository {
 
     @Override
     public int getRateRange(String key) {
-        return redisService.getValue(Constants.RedisKey.STRATEGY_RATE_RANGE_KEY + key);
+        String cacheKey = Constants.RedisKey.STRATEGY_RATE_RANGE_KEY + key;
+        if(!redisService.isExists(cacheKey)){
+            throw new AppException(ResponseCode.UN_ASSEMBLED_STRATEGY_RULE.getCode(), cacheKey + Constants.COLON + ResponseCode.UN_ASSEMBLED_STRATEGY_RULE.getInfo());
+        }
+        return redisService.getValue(cacheKey);
     }
 
     @Override
@@ -289,6 +298,35 @@ public class StrategyRepository implements IStrategyRepository {
         strategyAward.setStrategyId(strategyId);
         strategyAward.setAwardId(awardId);
         strategyAwardDao.updateStrategyAwardStock(strategyAward);
+    }
+
+    @Override
+    public StrategyAwardEntity queryStrategyAwardEntity(Long strategyId, Integer awardId) {
+        // 优先从缓存读取
+        String cacheKey = Constants.RedisKey.STRATEGY_AWARD_KEY + strategyId + Constants.UNDERLINE + awardId;
+        StrategyAwardEntity strategyAwardEntity = redisService.getValue(cacheKey);
+        if(strategyAwardEntity != null){
+            return strategyAwardEntity;
+        }
+        //查询数据
+        StrategyAward strategyAwardReq = new StrategyAward();
+        strategyAwardReq.setStrategyId(strategyId);
+        strategyAwardReq.setAwardId(awardId);
+        StrategyAward strategyAward = strategyAwardDao.queryStrategyAward(strategyAwardReq);
+        strategyAwardEntity = StrategyAwardEntity.builder()
+                .strategyId(strategyAward.getStrategyId())
+                .awardId(strategyAward.getAwardId())
+                .awardTitle(strategyAward.getAwardTitle())
+                .awardSubTitle(strategyAward.getAwardSubtitle())
+                .awardCount(strategyAward.getAwardCount())
+                .awardCountSurplus(strategyAward.getAwardCountSurplus())
+                .awardRate(strategyAward.getAwardRate())
+                .sort(strategyAward.getSort())
+                .build();
+        //缓存
+        redisService.setValue(cacheKey, strategyAwardEntity);
+
+        return strategyAwardEntity;
     }
 
 }
