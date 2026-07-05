@@ -103,11 +103,14 @@
         <dependency>
             <groupId>cn.xq</groupId>
             <artifactId>big-market-infrastructure</artifactId>
-            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>cn.xq</groupId>
             <artifactId>big-market-infrastructure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jeasy</groupId>
+            <artifactId>easy-random-core</artifactId>
         </dependency>
 
     </dependencies>
