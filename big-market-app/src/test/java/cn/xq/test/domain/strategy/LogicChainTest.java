@@ -1,4 +1,4 @@
-package cn.xq.test.domain;
+package cn.xq.test.domain.strategy;
 
 import cn.xq.domain.strategy.service.armory.IStrategyArmory;
 import cn.xq.domain.strategy.service.rule.chain.ILogicChain;

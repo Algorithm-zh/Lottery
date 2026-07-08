@@ -1,5 +1,6 @@
 package cn.xq.infrastructure.persistent.dao;
 
+import cn.xq.infrastructure.persistent.po.RaffleActivityCount;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
@@ -11,4 +12,5 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface IRaffleActivityCountDao {
 
+    RaffleActivityCount queryRaffleActivityCountByActivityCountId(Long activityCountId);
 }

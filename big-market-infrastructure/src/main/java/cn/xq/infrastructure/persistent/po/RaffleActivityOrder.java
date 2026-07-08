@@ -25,7 +25,13 @@ public class RaffleActivityOrder {
     private String orderId;
     @Schema(description="下单时间")
     private Date orderTime;
-    @Schema(description="订单状态（not_used、used、expire）")
+    @Schema(description = "总次数")
+    private Integer totalCount;
+    @Schema(description = "日次数")
+    private Integer dayCount;
+    @Schema(description = "月次数")
+    private Integer monthCount;
+    @Schema(description="订单状态")
     private String state;
     @Schema(description="创建时间")
     private Date createTime;

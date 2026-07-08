@@ -23,12 +23,6 @@ public class RaffleActivity {
     private Date beginDateTime;
     @Schema(description="结束时间")
     private Date endDateTime;
-    @Schema(description="库存总量")
-    private Integer stockCount;
-    @Schema(description="剩余库存")
-    private Integer stockCountSurplus;
-    @Schema(description="活动参与次数配置")
-    private Long activityCountId;
     @Schema(description="抽奖策略ID")
     private Long strategyId;
     @Schema(description="活动状态")

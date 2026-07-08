@@ -1,18 +1,13 @@
-package cn.xq.test.domain;
-import java.util.HashMap;
-import java.util.Objects;
+package cn.xq.test.domain.strategy;
 
 import cn.xq.domain.strategy.model.vo.RuleLimitTypeVO;
-import cn.xq.domain.strategy.model.vo.RuleTreeVO;
-import cn.xq.domain.strategy.service.rule.tree.factory.engine.IDecisionTreeEngine;
-import com.alibaba.fastjson.JSON;
-import com.google.common.collect.Lists;
-import static org.junit.Assert.assertEquals;
-
 import cn.xq.domain.strategy.model.vo.RuleLogicCheckTypeVO;
 import cn.xq.domain.strategy.model.vo.RuleTreeNodeLineVO;
 import cn.xq.domain.strategy.model.vo.RuleTreeNodeVO;
+import cn.xq.domain.strategy.model.vo.RuleTreeVO;
 import cn.xq.domain.strategy.service.rule.tree.factory.DefaultTreeFactory;
+import cn.xq.domain.strategy.service.rule.tree.factory.engine.IDecisionTreeEngine;
+import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -21,7 +16,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
-import java.util.Optional;
+import java.util.HashMap;
 
 /**
  * @description: 规则树测试
