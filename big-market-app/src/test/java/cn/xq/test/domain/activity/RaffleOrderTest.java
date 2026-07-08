@@ -2,6 +2,7 @@ package cn.xq.test.domain.activity;
 
 import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
 import cn.xq.domain.activity.model.entity.ActivityShopCartEntity;
+import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
 import cn.xq.domain.activity.service.IRaffleOrder;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
@@ -31,5 +32,16 @@ public class RaffleOrderTest {
                 .build();
         ActivityOrderEntity activityOrderEntity = raffleOrder.createRaffleActivityOrder(activityShopCartEntity);
         log.info("测试结果：{}", JSON.toJSONString(activityOrderEntity));
+    }
+
+    @Test
+    public void test_createSkuRechargeOrder(){
+        SkuRechargeEntity skuRechargeEntity = SkuRechargeEntity.builder()
+                .userId("xq")
+                .sku(9011L)
+                .outBusinessNo("700091009113")
+                .build();
+        String orderId = raffleOrder.createSkuRechargeOrder(skuRechargeEntity);
+        log.info("测试结果：{}", orderId);
     }
 }

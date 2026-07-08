@@ -15,6 +15,8 @@ public class RaffleActivityOrder {
     private Long id;
     @Schema(description="用户ID")
     private String userId;
+    @Schema(description="商品sku")
+    private Long sku;
     @Schema(description="活动ID")
     private Long activityId;
     @Schema(description="活动名称")
@@ -25,14 +27,16 @@ public class RaffleActivityOrder {
     private String orderId;
     @Schema(description="下单时间")
     private Date orderTime;
-    @Schema(description = "总次数")
+    @Schema(description="总次数")
     private Integer totalCount;
-    @Schema(description = "日次数")
+    @Schema(description="日次数")
     private Integer dayCount;
-    @Schema(description = "月次数")
+    @Schema(description="月次数")
     private Integer monthCount;
-    @Schema(description="订单状态")
+    @Schema(description="订单状态（complete）")
     private String state;
+    @Schema(description="业务仿重ID - 外部透传的，确保幂等")
+    private String outBusinessNo;
     @Schema(description="创建时间")
     private Date createTime;
     @Schema(description="更新时间")

@@ -12,6 +12,7 @@ public enum ResponseCode {
     SUCCESS("0000", "成功"),
     UN_ERROR("0001", "未知失败"),
     ILLEGAL_PARAMETER("0002", "非法参数"),
+    INDEX_DUP("0003", "唯一索引冲突"),
     STRATEGY_RULE_WEIGHT_IS_NULL("ERR_BIZ_001", "业务异常，策略规则中rule_weight权重规则已适用但未配置"),
     UN_ASSEMBLED_STRATEGY_RULE("ERR_BIZ_002", "业务异常，抽奖策略配置未装配"),
     ;

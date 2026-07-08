@@ -16,7 +16,6 @@ import org.apache.ibatis.annotations.Mapper;
 @DBRouterStrategy(splitTable = true) // 开启分表
 public interface IRaffleActivityOrderDao {
 
-    @DBRouter
     void insert(RaffleActivityOrder raffleActivityOrder);
 
     @DBRouter
