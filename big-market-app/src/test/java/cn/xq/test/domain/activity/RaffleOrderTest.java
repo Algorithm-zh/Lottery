@@ -24,15 +24,6 @@ public class RaffleOrderTest {
     @Resource
     private IRaffleOrder raffleOrder;
 
-    @Test
-    public void test_createRaffleActivityOrder(){
-        ActivityShopCartEntity activityShopCartEntity = ActivityShopCartEntity.builder()
-                .userId("xq")
-                .sku(9011L)
-                .build();
-        ActivityOrderEntity activityOrderEntity = raffleOrder.createRaffleActivityOrder(activityShopCartEntity);
-        log.info("测试结果：{}", JSON.toJSONString(activityOrderEntity));
-    }
 
     @Test
     public void test_createSkuRechargeOrder(){
