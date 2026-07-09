@@ -6,6 +6,7 @@ import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
 import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
+import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 import cn.xq.domain.activity.model.vo.OrderStateVO;
 import cn.xq.domain.activity.repository.IActivityRepository;
 import cn.xq.domain.activity.service.rule.factory.DefaultActivityChainFactory;
@@ -18,7 +19,7 @@ import java.util.Date;
  * @description: 抽奖活动服务
  */
 @Service
-public class RaffleActivityService extends AbstractRaffleActivity{
+public class RaffleActivityService extends AbstractRaffleActivity implements ISkuStock{
 
     public RaffleActivityService(IActivityRepository activityRepository, DefaultActivityChainFactory defaultActivityChainFactory, IActivityRepository activityRepository1) {
         super(activityRepository, defaultActivityChainFactory, activityRepository1);
@@ -56,5 +57,25 @@ public class RaffleActivityService extends AbstractRaffleActivity{
                 .activityOrderEntity(activityOrderEntity)
                 .build();
 
+    }
+
+    @Override
+    public ActivitySkuStockKeyVO takeQueueValue() throws InterruptedException {
+        return activityRepository.takeQueueValue();
+    }
+
+    @Override
+    public void clearQueueValue() {
+        activityRepository.clearQueueValue();
+    }
+
+    @Override
+    public void updateActivitySkuStock(Long sku) {
+        activityRepository.updateActivitySkuStock(sku);
+    }
+
+    @Override
+    public void clearActivitySkuStock(Long sku) {
+        activityRepository.clearActivitySkuStock(sku);
     }
 }

@@ -1,6 +1,9 @@
 package cn.xq.infrastructure.persistent.redis;
 
 import org.redisson.api.*;
+
+import java.util.concurrent.TimeUnit;
+
 /**
  * Redis 服务
  */
@@ -267,4 +270,13 @@ public interface IRedisService {
      */
     Boolean setNx(String key);
 
+    /**
+     * 获取分布式锁
+     *
+     * @param key 锁key
+     * @param expireMills 过期时间
+     * @param timeUnit 时间单位
+     * @return 锁
+     */
+    Boolean setNx(String key, long expireMills, TimeUnit timeUnit);
 }

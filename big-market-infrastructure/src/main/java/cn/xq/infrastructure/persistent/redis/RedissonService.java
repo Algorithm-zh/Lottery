@@ -5,6 +5,8 @@ import org.redisson.api.*;
 
 import javax.annotation.Resource;
 import java.time.Duration;
+import java.time.temporal.TemporalUnit;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Redis 服务 - Redisson
@@ -167,6 +169,13 @@ public class RedissonService implements IRedisService {
     @Override
     public Boolean setNx(String key) {
         return redissonClient.getBucket(key).setIfAbsent("lock");
+    }
+
+    @Override
+    public Boolean setNx(String key, long expireMills, TimeUnit timeUnit) {
+        // 无论传入什么单位，先统一转换为毫秒
+        long millis = timeUnit.toMillis(expireMills);
+        return redissonClient.getBucket(key).setIfAbsent("lock", Duration.ofMillis(millis));
     }
 
 
