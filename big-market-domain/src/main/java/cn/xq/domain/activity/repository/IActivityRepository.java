@@ -1,9 +1,15 @@
 package cn.xq.domain.activity.repository;
 
-import cn.xq.domain.activity.model.aggregate.CreateOrderAggregate;
+import cn.xq.domain.activity.model.aggregate.CreatePartakeOrderAggregate;
+import cn.xq.domain.activity.model.aggregate.CreateQuotaOrderAggregate;
+import cn.xq.domain.activity.model.entity.ActivityAccountDayEntity;
+import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
+import cn.xq.domain.activity.model.entity.ActivityAccountMonthEntity;
 import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
+import cn.xq.domain.activity.model.entity.PartakeRaffleActivityEntity;
+import cn.xq.domain.activity.model.entity.UserRaffleOrderEntity;
 import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 
 import java.util.Date;
@@ -18,7 +24,7 @@ public interface IActivityRepository {
 
     ActivityCountEntity queryRaffleActivityCountByActivityCountId(Long activityCountId);
 
-    void doSaveOrder(CreateOrderAggregate createOrderAggregate);
+    void doSaveOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate);
 
     void cacheActivitySkuStockCount(String cacheKey, Integer stockCount);
 
@@ -33,4 +39,14 @@ public interface IActivityRepository {
     void updateActivitySkuStock(Long sku);
 
     void clearActivitySkuStock(Long sku);
+
+    void saveCreatePartakeOrderAggreate(CreatePartakeOrderAggregate createPartakeOrderAggregate);
+
+    UserRaffleOrderEntity queryNoUsedRaffleOrder(PartakeRaffleActivityEntity partakeRaffleActivityEntity);
+
+    ActivityAccountEntity queryActivityAccountByUserId(String userId, Long activityId);
+
+    ActivityAccountMonthEntity queryActivityAccountMonthByUserId(String userId, Long activityId, String month);
+
+    ActivityAccountDayEntity queryActivityAccountDayByUserId(String userId, Long activityId, String day);
 }

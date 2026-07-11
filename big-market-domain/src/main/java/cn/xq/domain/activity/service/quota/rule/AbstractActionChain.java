@@ -1,8 +1,4 @@
-package cn.xq.domain.activity.service.rule;
-
-import cn.xq.domain.activity.model.entity.ActivityCountEntity;
-import cn.xq.domain.activity.model.entity.ActivityEntity;
-import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
+package cn.xq.domain.activity.service.quota.rule;
 
 /**
  * @description: 下单规则责任链抽象类

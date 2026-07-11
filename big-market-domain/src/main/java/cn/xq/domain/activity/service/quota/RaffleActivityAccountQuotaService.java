@@ -1,6 +1,6 @@
-package cn.xq.domain.activity.service;
+package cn.xq.domain.activity.service.quota;
 
-import cn.xq.domain.activity.model.aggregate.CreateOrderAggregate;
+import cn.xq.domain.activity.model.aggregate.CreateQuotaOrderAggregate;
 import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
@@ -9,7 +9,8 @@ import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
 import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 import cn.xq.domain.activity.model.vo.OrderStateVO;
 import cn.xq.domain.activity.repository.IActivityRepository;
-import cn.xq.domain.activity.service.rule.factory.DefaultActivityChainFactory;
+import cn.xq.domain.activity.service.IRaffleActivitySkuStockService;
+import cn.xq.domain.activity.service.quota.rule.factory.DefaultActivityChainFactory;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.stereotype.Service;
 
@@ -19,19 +20,19 @@ import java.util.Date;
  * @description: 抽奖活动服务
  */
 @Service
-public class RaffleActivityService extends AbstractRaffleActivity implements ISkuStock{
+public class RaffleActivityAccountQuotaService extends AbstractRaffleActivityAccountQuota implements IRaffleActivitySkuStockService {
 
-    public RaffleActivityService(IActivityRepository activityRepository, DefaultActivityChainFactory defaultActivityChainFactory, IActivityRepository activityRepository1) {
+    public RaffleActivityAccountQuotaService(IActivityRepository activityRepository, DefaultActivityChainFactory defaultActivityChainFactory, IActivityRepository activityRepository1) {
         super(activityRepository, defaultActivityChainFactory, activityRepository1);
     }
 
     @Override
-    protected void doSaveOrder(CreateOrderAggregate createOrderAggregate) {
-        activityRepository.doSaveOrder(createOrderAggregate);
+    protected void doSaveOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate) {
+        activityRepository.doSaveOrder(createQuotaOrderAggregate);
     }
 
     @Override
-    protected CreateOrderAggregate buildOrderAggregate(SkuRechargeEntity skuRechargeEntity, ActivitySkuEntity activitySkuEntity, ActivityEntity activityEntity, ActivityCountEntity activityCountEntity) {
+    protected CreateQuotaOrderAggregate buildOrderAggregate(SkuRechargeEntity skuRechargeEntity, ActivitySkuEntity activitySkuEntity, ActivityEntity activityEntity, ActivityCountEntity activityCountEntity) {
         //订单实体
         ActivityOrderEntity activityOrderEntity = ActivityOrderEntity.builder()
                 .userId(skuRechargeEntity.getUserId())
@@ -48,7 +49,7 @@ public class RaffleActivityService extends AbstractRaffleActivity implements ISk
                 .outBusinessNo(skuRechargeEntity.getOutBusinessNo())
                 .build();
         // 构建聚合对象
-        return CreateOrderAggregate.builder()
+        return CreateQuotaOrderAggregate.builder()
                 .userId(skuRechargeEntity.getUserId())
                 .activityId(activitySkuEntity.getActivityId())
                 .totalCount(activityCountEntity.getTotalCount())

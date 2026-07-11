@@ -1,12 +1,9 @@
 package cn.xq.test.domain.activity;
 
-import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
-import cn.xq.domain.activity.model.entity.ActivityShopCartEntity;
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
-import cn.xq.domain.activity.service.IRaffleOrder;
+import cn.xq.domain.activity.service.IRaffleActivityAccountQuotaService;
 import cn.xq.domain.activity.service.armory.IActivityArmory;
 import cn.xq.types.exception.AppException;
-import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Before;
@@ -24,10 +21,10 @@ import java.util.concurrent.CountDownLatch;
 @Slf4j
 @RunWith(SpringRunner.class)
 @SpringBootTest
-public class RaffleOrderTest {
+public class RaffleActivityAccountQuotaServiceTest {
 
     @Resource
-    private IRaffleOrder raffleOrder;
+    private IRaffleActivityAccountQuotaService raffleOrder;
 
     @Resource
     private IActivityArmory activityArmory;
@@ -44,7 +41,7 @@ public class RaffleOrderTest {
                 .sku(9011L)
                 .outBusinessNo("700091009113")
                 .build();
-        String orderId = raffleOrder.createSkuRechargeOrder(skuRechargeEntity);
+        String orderId = raffleOrder.createOrder(skuRechargeEntity);
         log.info("测试结果：{}", orderId);
     }
 
@@ -64,7 +61,7 @@ public class RaffleOrderTest {
                         .sku(9011L)
                         .outBusinessNo(RandomStringUtils.randomNumeric(12))
                         .build();
-                String orderId = raffleOrder.createSkuRechargeOrder(skuRechargeEntity);
+                String orderId = raffleOrder.createOrder(skuRechargeEntity);
                 log.info("测试结果：{}", orderId);
             }catch (AppException e){
                 log.warn(e.getInfo());

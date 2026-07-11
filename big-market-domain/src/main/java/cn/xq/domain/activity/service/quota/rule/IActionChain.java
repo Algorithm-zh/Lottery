@@ -1,4 +1,4 @@
-package cn.xq.domain.activity.service.rule;
+package cn.xq.domain.activity.service.quota.rule;
 
 import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;

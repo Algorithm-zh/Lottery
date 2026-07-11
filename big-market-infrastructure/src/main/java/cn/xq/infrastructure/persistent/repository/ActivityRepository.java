@@ -2,25 +2,38 @@ package cn.xq.infrastructure.persistent.repository;
 
 import cn.bugstack.middleware.db.router.strategy.IDBRouterStrategy;
 import cn.xq.domain.activity.event.ActivitySkuStockZeroMessageEvent;
-import cn.xq.domain.activity.model.aggregate.CreateOrderAggregate;
+import cn.xq.domain.activity.model.aggregate.CreatePartakeOrderAggregate;
+import cn.xq.domain.activity.model.aggregate.CreateQuotaOrderAggregate;
+import cn.xq.domain.activity.model.entity.ActivityAccountDayEntity;
+import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
+import cn.xq.domain.activity.model.entity.ActivityAccountMonthEntity;
 import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
 import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
+import cn.xq.domain.activity.model.entity.PartakeRaffleActivityEntity;
+import cn.xq.domain.activity.model.entity.UserRaffleOrderEntity;
 import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 import cn.xq.domain.activity.model.vo.ActivityStateVO;
+import cn.xq.domain.activity.model.vo.UserRaffleOrderStateVO;
 import cn.xq.domain.activity.repository.IActivityRepository;
 import cn.xq.infrastructure.event.EventPublisher;
 import cn.xq.infrastructure.persistent.dao.IRaffleActivityAccountDao;
+import cn.xq.infrastructure.persistent.dao.IRaffleActivityAccountDayDao;
+import cn.xq.infrastructure.persistent.dao.IRaffleActivityAccountMonthDao;
 import cn.xq.infrastructure.persistent.dao.IRaffleActivityCountDao;
 import cn.xq.infrastructure.persistent.dao.IRaffleActivityDao;
 import cn.xq.infrastructure.persistent.dao.IRaffleActivityOrderDao;
 import cn.xq.infrastructure.persistent.dao.IRaffleActivitySkuDao;
+import cn.xq.infrastructure.persistent.dao.IUserRaffleOrderDao;
 import cn.xq.infrastructure.persistent.po.RaffleActivity;
 import cn.xq.infrastructure.persistent.po.RaffleActivityAccount;
+import cn.xq.infrastructure.persistent.po.RaffleActivityAccountDay;
+import cn.xq.infrastructure.persistent.po.RaffleActivityAccountMonth;
 import cn.xq.infrastructure.persistent.po.RaffleActivityCount;
 import cn.xq.infrastructure.persistent.po.RaffleActivityOrder;
 import cn.xq.infrastructure.persistent.po.RaffleActivitySku;
+import cn.xq.infrastructure.persistent.po.UserRaffleOrder;
 import cn.xq.infrastructure.persistent.redis.IRedisService;
 import cn.xq.types.common.Constants;
 import cn.xq.types.enums.ResponseCode;
@@ -33,9 +46,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -59,6 +70,12 @@ public class ActivityRepository implements IActivityRepository {
     private IRaffleActivityOrderDao raffleActivityOrderDao;
     @Resource
     private IRaffleActivityAccountDao raffleActivityAccountDao;
+    @Resource
+    private IRaffleActivityAccountMonthDao raffleActivityAccountMonthDao;
+    @Resource
+    private IRaffleActivityAccountDayDao raffleActivityAccountDayDao;
+    @Resource
+    private IUserRaffleOrderDao userRaffleOrderDao;
     @Resource
     private TransactionTemplate transactionTemplate;
     @Resource
@@ -120,9 +137,9 @@ public class ActivityRepository implements IActivityRepository {
     }
 
     @Override
-    public void doSaveOrder(CreateOrderAggregate createOrderAggregate) {
+    public void doSaveOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate) {
         // 订单对象
-        ActivityOrderEntity activityOrderEntity = createOrderAggregate.getActivityOrderEntity();
+        ActivityOrderEntity activityOrderEntity = createQuotaOrderAggregate.getActivityOrderEntity();
         RaffleActivityOrder raffleActivityOrder = new RaffleActivityOrder();
         raffleActivityOrder.setUserId(activityOrderEntity.getUserId());
         raffleActivityOrder.setSku(activityOrderEntity.getSku());
@@ -139,19 +156,19 @@ public class ActivityRepository implements IActivityRepository {
 
         // 账户对象
         RaffleActivityAccount raffleActivityAccount = new RaffleActivityAccount();
-        raffleActivityAccount.setUserId(createOrderAggregate.getUserId());
-        raffleActivityAccount.setActivityId(createOrderAggregate.getActivityId());
-        raffleActivityAccount.setTotalCount(createOrderAggregate.getTotalCount());
-        raffleActivityAccount.setTotalCountSurplus(createOrderAggregate.getTotalCount());
-        raffleActivityAccount.setDayCount(createOrderAggregate.getDayCount());
-        raffleActivityAccount.setDayCountSurplus(createOrderAggregate.getDayCount());
-        raffleActivityAccount.setMonthCount(createOrderAggregate.getMonthCount());
-        raffleActivityAccount.setMonthCountSurplus(createOrderAggregate.getMonthCount());
+        raffleActivityAccount.setUserId(createQuotaOrderAggregate.getUserId());
+        raffleActivityAccount.setActivityId(createQuotaOrderAggregate.getActivityId());
+        raffleActivityAccount.setTotalCount(createQuotaOrderAggregate.getTotalCount());
+        raffleActivityAccount.setTotalCountSurplus(createQuotaOrderAggregate.getTotalCount());
+        raffleActivityAccount.setDayCount(createQuotaOrderAggregate.getDayCount());
+        raffleActivityAccount.setDayCountSurplus(createQuotaOrderAggregate.getDayCount());
+        raffleActivityAccount.setMonthCount(createQuotaOrderAggregate.getMonthCount());
+        raffleActivityAccount.setMonthCountSurplus(createQuotaOrderAggregate.getMonthCount());
 
 
         try{
             // 以用户id作为切分键，通过dbRouter设定路由,[这样保证下面的操作，都是同一链接下，也就保证了事务】
-            dbRouter.doRouter(createOrderAggregate.getUserId());
+            dbRouter.doRouter(createQuotaOrderAggregate.getUserId());
             // 编程式事务
             transactionTemplate.execute(status -> {
                 try{
@@ -167,7 +184,7 @@ public class ActivityRepository implements IActivityRepository {
                     return 1;
                 }catch (DuplicateKeyException e){// 主键冲突异常
                     status.setRollbackOnly();
-                    log.error("写入订单记录，唯一索引冲突 userId: {} activityId: {} sku: {}", createOrderAggregate.getUserId(), createOrderAggregate.getActivityId(), createOrderAggregate.getActivityOrderEntity().getSku());
+                    log.error("写入订单记录，唯一索引冲突 userId: {} activityId: {} sku: {}", createQuotaOrderAggregate.getUserId(), createQuotaOrderAggregate.getActivityId(), createQuotaOrderAggregate.getActivityOrderEntity().getSku());
                     throw new AppException(ResponseCode.INDEX_DUP.getCode());
                 }
             });
@@ -239,6 +256,203 @@ public class ActivityRepository implements IActivityRepository {
     @Override
     public void clearActivitySkuStock(Long sku) {
         raffleActivitySkuDao.clearActivitySkuStock(sku);
+    }
+
+    @Override
+    public void saveCreatePartakeOrderAggreate(CreatePartakeOrderAggregate createPartakeOrderAggregate) {
+
+        try{
+            String userId = createPartakeOrderAggregate.getUserId();
+            Long activityId = createPartakeOrderAggregate.getActivityId();
+            ActivityAccountEntity activityAccountEntity = createPartakeOrderAggregate.getActivityAccountEntity();
+            ActivityAccountMonthEntity activityAccountMonthEntity = createPartakeOrderAggregate.getActivityAccountMonthEntity();
+            ActivityAccountDayEntity activityAccountDayEntity = createPartakeOrderAggregate.getActivityAccountDayEntity();
+            UserRaffleOrderEntity userRaffleOrderEntity = createPartakeOrderAggregate.getUserRaffleOrderEntity();
+
+            // 手动路由
+            dbRouter.doRouter(userId);
+            transactionTemplate.execute(status -> {
+                try{
+                    // 1.更新总账户
+                    int totalCount = raffleActivityAccountDao.updateActivityAccountSubtractionQuota(
+                            RaffleActivityAccount.builder()
+                                    .userId(userId)
+                                    .activityId(activityId)
+                                    .build());
+                    if(1 != totalCount){
+                        status.setRollbackOnly();
+                        log.warn("写入创建参与活动记录，更新总账户额度不足, 异常 userId: {} activityId: {}", userId, activityId);
+                        throw new AppException(ResponseCode.ACCOUNT_QUOTA_ERROR.getCode(), ResponseCode.ACCOUNT_QUOTA_ERROR.getInfo());
+                    }
+
+                    // 2.创建或更新月账户 true - 存在则更新， false - 不存在则插入
+                    if(createPartakeOrderAggregate.isExistAccountMonth()){
+                        int updateMonthCount = raffleActivityAccountMonthDao.updateActivityAccountMonthSubtractionQuota(
+                                RaffleActivityAccountMonth.builder()
+                                        .userId(userId)
+                                        .activityId(activityId)
+                                        .month(activityAccountMonthEntity.getMonth())
+                                        .build());
+                        if(1 != updateMonthCount){
+                            // 未更新成功则回滚
+                            status.setRollbackOnly();
+                            log.warn("写入创建参与活动记录，更新月账户额度不足, 异常 userId: {} activityId: {}", userId, activityId);
+                            throw new AppException(ResponseCode.ACCOUNT_MONTH_QUOTA_ERROR.getCode(), ResponseCode.ACCOUNT_MONTH_QUOTA_ERROR.getInfo());
+                        }
+                    } else {
+                        // 不存在
+                        raffleActivityAccountMonthDao.insertActivityAccountMonth(RaffleActivityAccountMonth.builder()
+                                .userId(activityAccountMonthEntity.getUserId())
+                                .activityId(activityAccountMonthEntity.getActivityId())
+                                .month(activityAccountMonthEntity.getMonth())
+                                .monthCount(activityAccountMonthEntity.getMonthCount())
+                                .monthCountSurplus(activityAccountMonthEntity.getMonthCountSurplus() - 1)
+                                .build());
+                        // 新创建月账户，则更新总账表中月镜像额度
+                        raffleActivityAccountDao.updateActivityAccountMonthSurplusImageQuota(RaffleActivityAccount.builder()
+                                .userId(userId)
+                                .activityId(activityId)
+                                .monthCountSurplus(activityAccountMonthEntity.getMonthCountSurplus())
+                                .build());
+                    }
+
+
+                    // 3.创建或更新日账户 true - 存在则更新， false - 不存在则插入
+                    if(createPartakeOrderAggregate.isExistAccountDay()){
+                        int updateDayCount = raffleActivityAccountDayDao.updateActivityAccountDaySubtractionQuota(
+                                RaffleActivityAccountDay.builder()
+                                        .userId(userId)
+                                        .activityId(activityId)
+                                        .day(activityAccountDayEntity.getDay())
+                                        .build());
+                        if(1 != updateDayCount){
+                            // 未更新成功则回滚
+                            status.setRollbackOnly();
+                            log.warn("写入创建参与活动记录，更新日账户额度不足, 异常 userId: {} activityId: {}", userId, activityId);
+                            throw new AppException(ResponseCode.ACCOUNT_DAY_QUOTA_ERROR.getCode(), ResponseCode.ACCOUNT_DAY_QUOTA_ERROR.getInfo());
+                        }
+                    } else {
+                        // 不存在
+                        raffleActivityAccountDayDao.insertActivityAccountDay(RaffleActivityAccountDay.builder()
+                                .userId(activityAccountMonthEntity.getUserId())
+                                .activityId(activityAccountMonthEntity.getActivityId())
+                                .day(activityAccountDayEntity.getDay())
+                                .dayCount(activityAccountDayEntity.getDayCount())
+                                .dayCountSurplus(activityAccountDayEntity.getDayCountSurplus() - 1)
+                                .build());
+                        // 新创建日账户，则更新总账表中日镜像额度
+                        raffleActivityAccountDao.updateActivityAccountDaySurplusImageQuota(RaffleActivityAccount.builder()
+                                .userId(userId)
+                                .activityId(activityId)
+                                .dayCountSurplus(activityAccountDayEntity.getDayCountSurplus())
+                                .build());
+                    }
+
+                    // 4. 写入参与活动订单
+                    userRaffleOrderDao.insert(UserRaffleOrder.builder()
+                                        .userId(userRaffleOrderEntity.getUserId())
+                                        .activityId(userRaffleOrderEntity.getActivityId())
+                                        .activityName(userRaffleOrderEntity.getActivityName())
+                                        .strategyId(userRaffleOrderEntity.getStrategyId())
+                                        .orderId(userRaffleOrderEntity.getOrderId())
+                                        .orderTime(userRaffleOrderEntity.getOrderTime())
+                                        .orderState(userRaffleOrderEntity.getOrderState().getCode())
+                                        .build());
+                    return 1;
+                }catch (DuplicateKeyException e){
+                    status.setRollbackOnly();
+                    log.error("写入创建参与活动记录，唯一索引冲突 userId: {} activityId: {}", userId, activityId);
+                    throw new AppException(ResponseCode.INDEX_DUP.getCode(), e);
+                }
+            });
+
+        }finally {
+            dbRouter.clear();
+        }
+    }
+
+    @Override
+    public UserRaffleOrderEntity queryNoUsedRaffleOrder(PartakeRaffleActivityEntity partakeRaffleActivityEntity) {
+        // 查询数据
+        UserRaffleOrder userRaffleOrderReq = UserRaffleOrder.builder()
+                .userId(partakeRaffleActivityEntity.getUserId())
+                .activityId(partakeRaffleActivityEntity.getActivityId()).build();
+        UserRaffleOrder userRaffleOrderRes = userRaffleOrderDao.queryNoUsedRaffleOrder(userRaffleOrderReq);
+        if(null == userRaffleOrderRes) return null;
+        // 封装结果
+        UserRaffleOrderEntity userRaffleOrderEntity = UserRaffleOrderEntity.builder()
+                .userId(userRaffleOrderRes.getUserId())
+                .activityId(userRaffleOrderRes.getActivityId())
+                .activityName(userRaffleOrderRes.getActivityName())
+                .strategyId(userRaffleOrderRes.getStrategyId())
+                .orderId(userRaffleOrderRes.getOrderId())
+                .orderTime(userRaffleOrderRes.getOrderTime())
+                .orderState(UserRaffleOrderStateVO.valueOf(userRaffleOrderRes.getOrderState()))
+                .build();
+
+        return userRaffleOrderEntity;
+    }
+
+    @Override
+    public ActivityAccountEntity queryActivityAccountByUserId(String userId, Long activityId) {
+        // 1. 查询账户
+        RaffleActivityAccount raffleActivityAccountReq = RaffleActivityAccount.builder()
+                .userId(userId)
+                .activityId(activityId)
+                .build();
+        RaffleActivityAccount raffleActivityAccountRes = raffleActivityAccountDao.queryActivityAccountByUserId(raffleActivityAccountReq);
+        if(null == raffleActivityAccountRes)return null;
+        // 2. 转换对象
+        return ActivityAccountEntity.builder()
+                .userId(raffleActivityAccountRes.getUserId())
+                .activityId(raffleActivityAccountRes.getActivityId())
+                .totalCount(raffleActivityAccountRes.getTotalCount())
+                .totalCountSurplus(raffleActivityAccountRes.getTotalCountSurplus())
+                .dayCount(raffleActivityAccountRes.getDayCount())
+                .dayCountSurplus(raffleActivityAccountRes.getDayCountSurplus())
+                .monthCount(raffleActivityAccountRes.getMonthCount())
+                .monthCountSurplus(raffleActivityAccountRes.getMonthCountSurplus())
+                .build();
+    }
+
+    @Override
+    public ActivityAccountMonthEntity queryActivityAccountMonthByUserId(String userId, Long activityId, String month) {
+        // 1. 查询账户
+        RaffleActivityAccountMonth raffleActivityAccountMonthReq = RaffleActivityAccountMonth.builder()
+                .userId(userId)
+                .activityId(activityId)
+                .month(month)
+                .build();
+        RaffleActivityAccountMonth raffleActivityAccountMonthRes = raffleActivityAccountMonthDao.queryActivityAccountMonthByUserId(raffleActivityAccountMonthReq);
+        if(null == raffleActivityAccountMonthRes)return null;
+        // 2. 转换对象
+        return ActivityAccountMonthEntity.builder()
+                .userId(raffleActivityAccountMonthRes.getUserId())
+                .activityId(raffleActivityAccountMonthRes.getActivityId())
+                .month(raffleActivityAccountMonthRes.getMonth())
+                .monthCount(raffleActivityAccountMonthRes.getMonthCount())
+                .monthCountSurplus(raffleActivityAccountMonthRes.getMonthCountSurplus())
+                .build();
+    }
+
+    @Override
+    public ActivityAccountDayEntity queryActivityAccountDayByUserId(String userId, Long activityId, String day) {
+        // 1. 查询账户
+        RaffleActivityAccountDay raffleActivityAccountDayReq = RaffleActivityAccountDay.builder()
+                .userId(userId)
+                .activityId(activityId)
+                .day(day)
+                .build();
+        RaffleActivityAccountDay raffleActivityAccountDayRes = raffleActivityAccountDayDao.queryActivityAccountDayByUserId(raffleActivityAccountDayReq);
+        if(null == raffleActivityAccountDayRes)return null;
+        // 2. 转换对象
+        return ActivityAccountDayEntity.builder()
+                .userId(raffleActivityAccountDayRes.getUserId())
+                .activityId(raffleActivityAccountDayRes.getActivityId())
+                .day(raffleActivityAccountDayRes.getDay())
+                .dayCount(raffleActivityAccountDayRes.getDayCount())
+                .dayCountSurplus(raffleActivityAccountDayRes.getDayCountSurplus())
+                .build();
     }
 
 }

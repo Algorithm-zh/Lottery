@@ -1,13 +1,12 @@
-package cn.xq.domain.activity.service.rule.impl;
+package cn.xq.domain.activity.service.quota.rule.impl;
 
 import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
 import cn.xq.domain.activity.model.vo.ActivityStateVO;
-import cn.xq.domain.activity.service.rule.AbstractActionChain;
+import cn.xq.domain.activity.service.quota.rule.AbstractActionChain;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
-import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

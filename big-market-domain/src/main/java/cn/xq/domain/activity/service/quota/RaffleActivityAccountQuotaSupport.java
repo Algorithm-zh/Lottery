@@ -1,22 +1,22 @@
-package cn.xq.domain.activity.service;
+package cn.xq.domain.activity.service.quota;
 
 import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
 import cn.xq.domain.activity.repository.IActivityRepository;
-import cn.xq.domain.activity.service.rule.factory.DefaultActivityChainFactory;
+import cn.xq.domain.activity.service.quota.rule.factory.DefaultActivityChainFactory;
 
 /**
  * @description: 抽奖活动支撑类
  * 做一些查询操作等,供抽奖来实验
  */
-public class RaffleActivitySupport {
+public class RaffleActivityAccountQuotaSupport {
 
     protected IActivityRepository activityRepository;
 
     protected DefaultActivityChainFactory defaultActivityChainFactory;
 
-    public RaffleActivitySupport(IActivityRepository activityRepository, DefaultActivityChainFactory defaultActivityChainFactory) {
+    public RaffleActivityAccountQuotaSupport(IActivityRepository activityRepository, DefaultActivityChainFactory defaultActivityChainFactory) {
         this.activityRepository = activityRepository;
         this.defaultActivityChainFactory = defaultActivityChainFactory;
     }

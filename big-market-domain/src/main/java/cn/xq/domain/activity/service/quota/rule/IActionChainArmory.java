@@ -1,4 +1,4 @@
-package cn.xq.domain.activity.service.rule;
+package cn.xq.domain.activity.service.quota.rule;
 
 /**
  * @description: 抽奖动作责任链装配
