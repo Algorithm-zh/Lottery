@@ -2,7 +2,10 @@ package cn.xq.infrastructure.persistent.po;
 
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Date;
 
@@ -10,6 +13,9 @@ import java.util.Date;
  * 用户中奖记录表
  */
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class UserAwardRecord {
     @Schema(description="自增ID")
     private Integer id;

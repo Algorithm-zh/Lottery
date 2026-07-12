@@ -2,7 +2,10 @@ package cn.xq.infrastructure.persistent.po;
 
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Date;
 
@@ -10,9 +13,16 @@ import java.util.Date;
  * mq任务表
  */
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Task {
     @Schema(description="自增ID")
     private Integer id;
+    @Schema(description = "用户id")
+    private String userId;
+    @Schema(description = "消息id")
+    private String messageId;
     @Schema(description="消息主题")
     private String topic;
     @Schema(description="消息主体")
