@@ -16,4 +16,12 @@ public interface IRaffleAward {
      * @return 策略奖品列表
      */
     List<StrategyAwardEntity> queryRaffleStrategyAwardList(Long strategyId);
+
+    /**
+     * 获取策略奖品列表
+     *
+     * @param activityId 活动ID
+     * @return 策略奖品列表
+     */
+    List<StrategyAwardEntity> queryRaffleStrategyAwardListByActivityId(Long activityId);
 }

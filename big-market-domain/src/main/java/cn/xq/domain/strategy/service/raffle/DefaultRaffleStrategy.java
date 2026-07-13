@@ -7,6 +7,7 @@ import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
 import cn.xq.domain.strategy.service.AbstractRaffleStrategy;
 import cn.xq.domain.strategy.service.IRaffleAward;
+import cn.xq.domain.strategy.service.IRaffleRule;
 import cn.xq.domain.strategy.service.IRaffleStock;
 import cn.xq.domain.strategy.service.armory.IStrategyDispatch;
 import cn.xq.domain.strategy.service.rule.chain.ILogicChain;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -25,7 +27,7 @@ import java.util.List;
  */
 @Slf4j
 @Service
-public class DefaultRaffleStrategy extends AbstractRaffleStrategy implements IRaffleAward, IRaffleStock {
+public class DefaultRaffleStrategy extends AbstractRaffleStrategy implements IRaffleAward, IRaffleStock, IRaffleRule {
 
     public DefaultRaffleStrategy(DefaultTreeFactory defaultTreeFactory, DefaultChainFactory defaultChainFactory, IStrategyDispatch strategyDispatch, IStrategyRepository repository) {
         super(defaultTreeFactory, defaultChainFactory, strategyDispatch, repository);
@@ -68,5 +70,16 @@ public class DefaultRaffleStrategy extends AbstractRaffleStrategy implements IRa
     @Override
     public List<StrategyAwardEntity> queryRaffleStrategyAwardList(Long strategyId) {
         return repository.queryStrategyAwardList(strategyId);
+    }
+
+    @Override
+    public List<StrategyAwardEntity> queryRaffleStrategyAwardListByActivityId(Long activityId) {
+        Long strategyId = repository.queryStrategyIdByActivityId(activityId);
+        return queryRaffleStrategyAwardList(strategyId);
+    }
+
+    @Override
+    public Map<String, Integer> queryAwardRuleLockCount(String[] treeIds) {
+        return repository.queryAwardRuleLockCount(treeIds);
     }
 }

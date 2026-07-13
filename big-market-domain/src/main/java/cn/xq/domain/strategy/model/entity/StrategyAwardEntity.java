@@ -33,4 +33,6 @@ public class StrategyAwardEntity {
     private BigDecimal awardRate;
     @Schema(description = "奖品排序")
     private Integer sort;
+    @Schema(description = "规则模型。 rule配置的模型同步到此，便于使用")
+    private String ruleModels;
 }
