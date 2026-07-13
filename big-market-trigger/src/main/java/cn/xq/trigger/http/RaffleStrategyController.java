@@ -6,11 +6,11 @@ import cn.xq.domain.strategy.model.entity.StrategyAwardEntity;
 import cn.xq.domain.strategy.service.IRaffleAward;
 import cn.xq.domain.strategy.service.IRaffleStrategy;
 import cn.xq.domain.strategy.service.armory.IStrategyArmory;
-import cn.xq.trigger.api.IRaffleService;
+import cn.xq.trigger.api.IRaffleStrategyService;
 import cn.xq.trigger.api.dto.RaffleAwardListRequestDTO;
 import cn.xq.trigger.api.dto.RaffleAwardListResponseDTO;
-import cn.xq.trigger.api.dto.RaffleRequestDTO;
-import cn.xq.trigger.api.dto.RaffleResponseDTO;
+import cn.xq.trigger.api.dto.RaffleStrategyRequestDTO;
+import cn.xq.trigger.api.dto.RaffleStrategyResponseDTO;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
 import cn.xq.types.model.Response;
@@ -32,8 +32,8 @@ import java.util.stream.Collectors;
 @Slf4j
 @RestController
 @CrossOrigin("${app.config.cross-origin}")
-@RequestMapping("/api/${app.config.api-version}/raffle/")
-public class IRaffleController implements IRaffleService {
+@RequestMapping("/api/${app.config.api-version}/raffle/strategy")
+public class RaffleStrategyController implements IRaffleStrategyService {
 
     @Resource
     private IStrategyArmory strategyArmory;
@@ -110,7 +110,7 @@ public class IRaffleController implements IRaffleService {
      */
     @RequestMapping(value = "random_raffle", method = RequestMethod.POST)
     @Override
-    public Response<RaffleResponseDTO> randomRaffle(@RequestBody RaffleRequestDTO requestDTO) {
+    public Response<RaffleStrategyResponseDTO> randomRaffle(@RequestBody RaffleStrategyRequestDTO requestDTO) {
         try{
             log.info("随机抽奖开始 strategyId:{}", requestDTO.getStrategyId());
             //调用抽奖接口
@@ -119,10 +119,10 @@ public class IRaffleController implements IRaffleService {
                     .strategyId(requestDTO.getStrategyId())
                     .build());
             //封装返回结果
-            Response<RaffleResponseDTO> response = Response.<RaffleResponseDTO>builder()
+            Response<RaffleStrategyResponseDTO> response = Response.<RaffleStrategyResponseDTO>builder()
                     .code(ResponseCode.SUCCESS.getCode())
                     .info(ResponseCode.SUCCESS.getInfo())
-                    .data(RaffleResponseDTO.builder()
+                    .data(RaffleStrategyResponseDTO.builder()
                             .awardId(raffleAwardEntity.getAwardId())
                             .awardIndex(raffleAwardEntity.getSort())
                             .build())
@@ -131,13 +131,13 @@ public class IRaffleController implements IRaffleService {
             return response;
         }catch (AppException e){
             log.error("随机抽奖失败 strategyId:{}", requestDTO.getStrategyId(), e);
-            return Response.<RaffleResponseDTO>builder()
+            return Response.<RaffleStrategyResponseDTO>builder()
                     .code(e.getCode())
                     .info(e.getInfo())
                     .build();
         }catch (Exception e){
             log.error("随机抽奖失败 strategyId:{}", requestDTO.getStrategyId(), e);
-            return Response.<RaffleResponseDTO>builder()
+            return Response.<RaffleStrategyResponseDTO>builder()
                     .code(ResponseCode.UN_ERROR.getCode())
                     .info(ResponseCode.UN_ERROR.getInfo())
                     .build();

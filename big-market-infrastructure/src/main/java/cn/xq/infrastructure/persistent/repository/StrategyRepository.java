@@ -11,12 +11,15 @@ import cn.xq.domain.strategy.model.vo.RuleTreeVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
+import cn.xq.infrastructure.persistent.dao.IRaffleActivityAccountDayDao;
+import cn.xq.infrastructure.persistent.dao.IRaffleActivityDao;
 import cn.xq.infrastructure.persistent.dao.IRuleTreeDao;
 import cn.xq.infrastructure.persistent.dao.IRuleTreeNodeDao;
 import cn.xq.infrastructure.persistent.dao.IRuleTreeNodeLineDao;
 import cn.xq.infrastructure.persistent.dao.IStrategyAwardDao;
 import cn.xq.infrastructure.persistent.dao.IStrategyDao;
 import cn.xq.infrastructure.persistent.dao.IStrategyRuleDao;
+import cn.xq.infrastructure.persistent.po.RaffleActivityAccountDay;
 import cn.xq.infrastructure.persistent.po.RuleTree;
 import cn.xq.infrastructure.persistent.po.RuleTreeNode;
 import cn.xq.infrastructure.persistent.po.RuleTreeNodeLine;
@@ -48,6 +51,12 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 @Repository
 public class StrategyRepository implements IStrategyRepository {
+
+    @Resource
+    private IRaffleActivityDao raffleActivityDao;
+
+    @Resource
+    private IRaffleActivityAccountDayDao raffleActivityAccountDayDao;
 
     @Resource
     private IStrategyDao strategyDao;
@@ -327,6 +336,28 @@ public class StrategyRepository implements IStrategyRepository {
         redisService.setValue(cacheKey, strategyAwardEntity);
 
         return strategyAwardEntity;
+    }
+
+    @Override
+    public Long queryStrategyIdByActivityId(Long activityId) {
+        return raffleActivityDao.queryStrategyIdByActivityId(activityId);
+    }
+
+    @Override
+    public Integer queryTodayUserRaffleCount(String userId, Long strategyId) {
+        // 活动ID
+        Long activityId = raffleActivityDao.queryActivityIdByStrategyId(strategyId);
+        // 封装参数
+        RaffleActivityAccountDay raffleActivityAccountDayReq = RaffleActivityAccountDay.builder()
+                .userId(userId)
+                .activityId(activityId)
+                .build();
+        raffleActivityAccountDayReq.setDay(raffleActivityAccountDayReq.currentDay());
+        RaffleActivityAccountDay raffleActivityAccountDay = raffleActivityAccountDayDao.queryActivityAccountDayByUserId(raffleActivityAccountDayReq);
+        if(null == raffleActivityAccountDay)return 0;
+
+        //总次数 - 剩余的 等于今日参与的
+        return raffleActivityAccountDay.getDayCount() - raffleActivityAccountDay.getDayCountSurplus();
     }
 
 }

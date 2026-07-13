@@ -18,6 +18,8 @@ public class RaffleAwardEntity {
 
     @Schema(description="抽奖奖品ID-内部流转使用")
     private Integer awardId;
+    @Schema(description="奖品标题（名称）")
+    private String awardTitle;
     @Schema(description="奖品对接标识-每一个都是一个对应的发奖策略")
     private String awardConfig;
     @Schema(description="奖品顺序号")

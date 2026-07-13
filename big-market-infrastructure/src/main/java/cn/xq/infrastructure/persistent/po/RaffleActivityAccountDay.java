@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /**
@@ -17,6 +18,9 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RaffleActivityAccountDay {
+
+    private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+
     @Schema(description="自增ID")
     private Integer id;
     @Schema(description="用户ID")
@@ -33,4 +37,9 @@ public class RaffleActivityAccountDay {
     private Date createTime;
     @Schema(description="更新时间")
     private Date updateTime;
+
+
+    public String currentDay(){
+        return dateFormat.format(new Date());
+    }
 }
