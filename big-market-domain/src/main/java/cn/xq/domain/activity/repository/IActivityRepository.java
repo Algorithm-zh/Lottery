@@ -35,7 +35,7 @@ public interface IActivityRepository {
 
     ActivitySkuStockKeyVO takeQueueValue();
 
-    void clearQueueValue();
+    void clearQueueValue(Long sku);
 
     void updateActivitySkuStock(Long sku);
 

@@ -18,7 +18,7 @@ public interface IRaffleActivitySkuStockService {
     /**
      * 清空活动sku库存消耗队列
      */
-    void clearQueueValue();
+    void clearQueueValue(Long sku);
 
     /**
      * 延迟队列 + 任务趋势更新活动sku库存

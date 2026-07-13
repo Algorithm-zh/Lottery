@@ -8,6 +8,7 @@ import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +43,8 @@ public interface IStrategyRepository {
     void cacheStrategyAwardCount(String cacheKey, Integer awardCount);
 
     Boolean subtractionAwardStock(String cacheKey);
+
+    Boolean subtractionAwardStock(String cacheKey, Date endDateTime);
 
     void awardStockConsumeSendQueue(StrategyAwardStockKeyVO build);
 

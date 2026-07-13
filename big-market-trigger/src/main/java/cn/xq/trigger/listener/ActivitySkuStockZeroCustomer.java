@@ -36,7 +36,7 @@ public class ActivitySkuStockZeroCustomer {
             // 更新库存
             skuStock.clearActivitySkuStock(sku);
             // 清空队列【此时不需要延迟更新数据库记录了, 因为上面直接就清0了】
-            skuStock.clearQueueValue();
+            skuStock.clearQueueValue(sku);
         }catch (Exception e){
             log.error("监听到活动sku库存耗尽消息 消费失败， topic:{} message:{}", topic, message);
             throw e;
