@@ -22,4 +22,12 @@ public interface IRaffleActivityService {
      * @return 返回接口
      */
     Response<ActivityDrawResponseDTO> draw(ActivityDrawRequestDTO request);
+
+
+    /**
+     * 日历签到返利接口
+     * @param userId 用户id
+     * @return 签到获得
+     */
+    Response<Boolean> calendarSignRebate(String userId);
 }
