@@ -279,4 +279,13 @@ public interface IRedisService {
      * @return 锁
      */
     Boolean setNx(String key, long expireMills, TimeUnit timeUnit);
+
+    /**
+     * 获取 Set
+     *
+     * @param key 键
+     * @param <T> 泛型
+     * @return Set
+     */
+    <T> RSet<T> getSet(String key);
 }

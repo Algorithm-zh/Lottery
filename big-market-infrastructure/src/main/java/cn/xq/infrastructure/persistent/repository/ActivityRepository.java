@@ -41,13 +41,13 @@ import cn.xq.types.exception.AppException;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBlockingQueue;
 import org.redisson.api.RDelayedQueue;
+import org.redisson.api.RSet;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -231,17 +231,34 @@ public class ActivityRepository implements IActivityRepository {
 
     @Override
     public void activitySkuStockConsumeSendQueue(ActivitySkuStockKeyVO activitySkuStockKeyVO) {
-        String cacheKey = Constants.RedisKey.ACTIVITY_SKU_STOCK_QUEUE_KEY;
+        Long sku = activitySkuStockKeyVO.getSku();
+
+        // 加上这个是为了给定时器去轮询更新所有活动的库存
+        String skuSetKey = Constants.RedisKey.ACTIVITY_SKU_STOCK_QUEUE_SKU_SET_KEY;
+        redisService.addToSet(skuSetKey, String.valueOf(sku));
+
+        String cacheKey = Constants.RedisKey.ACTIVITY_SKU_STOCK_QUEUE_KEY + sku;
         RBlockingQueue<Object> blockingQueue = redisService.getBlockingQueue(cacheKey);
         RDelayedQueue<Object> delayedQueue = redisService.getDelayedQueue(blockingQueue);
         delayedQueue.offer(activitySkuStockKeyVO, 3, TimeUnit.SECONDS);
     }
 
+
     @Override
-    public ActivitySkuStockKeyVO takeQueueValue() {
-        String cacheKey = Constants.RedisKey.ACTIVITY_SKU_STOCK_QUEUE_KEY;
-        RBlockingQueue<ActivitySkuStockKeyVO> destinationQueue = redisService.getBlockingQueue(cacheKey);
-        return destinationQueue.poll();
+    public List<ActivitySkuStockKeyVO> takeQueueValue() {
+        String skuSetKey = Constants.RedisKey.ACTIVITY_SKU_STOCK_QUEUE_SKU_SET_KEY;
+        RSet<String> skuSet = redisService.getSet(skuSetKey);
+
+        List<ActivitySkuStockKeyVO> activitySkuStockKeyVOS = new ArrayList<>();
+        for (String sku : skuSet) {
+            String cacheKey = Constants.RedisKey.ACTIVITY_SKU_STOCK_QUEUE_KEY + sku;
+            RBlockingQueue<ActivitySkuStockKeyVO> destinationQueue = redisService.getBlockingQueue(cacheKey);
+            ActivitySkuStockKeyVO value = destinationQueue.poll();
+            if (null != value) {
+                activitySkuStockKeyVOS.add(value);
+            }
+        }
+        return activitySkuStockKeyVOS;
     }
 
     @Override

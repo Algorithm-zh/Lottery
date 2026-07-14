@@ -15,6 +15,7 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * @description: 抽奖活动服务
@@ -61,7 +62,7 @@ public class RaffleActivityAccountQuotaService extends AbstractRaffleActivityAcc
     }
 
     @Override
-    public ActivitySkuStockKeyVO takeQueueValue() throws InterruptedException {
+    public List<ActivitySkuStockKeyVO> takeQueueValue() throws InterruptedException {
         return activityRepository.takeQueueValue();
     }
 
