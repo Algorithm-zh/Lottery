@@ -5,7 +5,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="75750ffa-1b78-404a-ac56-3e7848104683" name="Changes" comment="feat: 没用的提交">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/mybatisx/templates.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/IDailyBehaviorRebateDao.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/user_behavior_rebate_order_mapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/domain/rebate/BehaviorRebateServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/event/SendRebateMessageEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/model/aggregate/BehaviorRebateAggregate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/model/entity/BehaviorEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/model/entity/BehaviorRebateOrderEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/model/entity/TaskEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/model/vo/BehaviorTypeVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/model/vo/DailyBehaviorRebateVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/model/vo/TaskStateVO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/repository/IBehaviorRebateRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/service/BehaviorRebateService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/service/IBehaviorRebateService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IDailyBehaviorRebateDao.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IUserBehaviorRebateOrderDao.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/po/DailyBehaviorRebate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/po/UserBehaviorRebateOrder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/BehaviorRebateRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-app/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/application-dev.yml" afterDir="false" />
     </list>
     <list id="d3833862-01b8-49b2-8918-834dc8aeaec6" name="昨天的代码" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -61,6 +83,7 @@
     "JUnit.AwardDaoTest.executor": "Run",
     "JUnit.AwardDaoTest.test_queryAwardList.executor": "Run",
     "JUnit.AwardServiceTest.test_saveUserAwardRecord.executor": "Run",
+    "JUnit.BehaviorRebateServiceTest.test_createOrder.executor": "Run",
     "JUnit.LogicChainTest.test_LogicChain_rule_blacklist.executor": "Run",
     "JUnit.LogicChainTest.test_LogicChain_rule_default.executor": "Run",
     "JUnit.LogicChainTest.test_LogicChain_rule_weight.executor": "Run",
@@ -101,9 +124,10 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.Application.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "xq-api-award-lock",
+    "git-widget-placeholder": "xq-behavior-rebate",
     "kotlin-language-version-configured": "true",
     "last_directory_selection": "D:/Projects/big-market/big-market-types/src/main/java/cn/xq",
     "last_opened_file_path": "D:/Projects/big-market/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/po",
@@ -120,8 +144,8 @@
   },
   "keyToStringList": {
     "DatabaseDriversLRU": [
-      "redis",
-      "mysql"
+      "mysql",
+      "redis"
     ]
   }
 }]]></component>
@@ -142,10 +166,28 @@
       <recent name="D:\Projects\big-market\big-market-app\src\main\resources\mybatis\mapper" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="cn.xq.domain.rebate.model.vo" />
+      <recent name="cn.xq.domain.rebate.model.entity" />
       <recent name="cn.xq.test.infrastructure" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.Application">
+  <component name="RunManager" selected="JUnit.BehaviorRebateServiceTest.test_createOrder">
+    <configuration name="BehaviorRebateServiceTest.test_createOrder" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="big-market-app" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="cn.xq.test.domain.rebate.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="cn.xq.test.domain.rebate" />
+      <option name="MAIN_CLASS_NAME" value="cn.xq.test.domain.rebate.BehaviorRebateServiceTest" />
+      <option name="METHOD_NAME" value="test_createOrder" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="RaffleActivityControllerTest.test_armory" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
@@ -194,22 +236,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RaffleStrategyTest.test_performRaffle" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="big-market-app" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="cn.xq.test.domain.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="cn.xq.test.domain" />
-      <option name="MAIN_CLASS_NAME" value="cn.xq.test.domain.RaffleStrategyTest" />
-      <option name="METHOD_NAME" value="test_performRaffle" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="StrategyArmoryTest.test_getRandomAwardId_ruleWeight" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
@@ -242,20 +268,20 @@
       <method v="2" />
     </configuration>
     <list>
+      <item itemvalue="JUnit.BehaviorRebateServiceTest.test_createOrder" />
       <item itemvalue="JUnit.RaffleActivityControllerTest.test_armory" />
       <item itemvalue="JUnit.RaffleActivityControllerTest.test_draw" />
       <item itemvalue="JUnit.RaffleStrategyControllerTest.test_queryRaffleAwardList" />
-      <item itemvalue="JUnit.RaffleStrategyTest.test_performRaffle" />
       <item itemvalue="JUnit.StrategyArmoryTest.test_getRandomAwardId_ruleWeight" />
       <item itemvalue="Spring Boot.Application" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.BehaviorRebateServiceTest.test_createOrder" />
         <item itemvalue="JUnit.RaffleActivityControllerTest.test_draw" />
         <item itemvalue="JUnit.RaffleActivityControllerTest.test_armory" />
         <item itemvalue="JUnit.RaffleStrategyControllerTest.test_queryRaffleAwardList" />
         <item itemvalue="JUnit.StrategyArmoryTest.test_getRandomAwardId_ruleWeight" />
-        <item itemvalue="JUnit.RaffleStrategyTest.test_performRaffle" />
       </list>
     </recent_temporary>
   </component>
@@ -565,7 +591,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: orm基础层持久化数据" />
     <MESSAGE value="feat: 策略概率装配处理" />
     <MESSAGE value="feat: 策略权重概率装配处理" />
     <MESSAGE value="feat: 抽奖前置规则过滤" />
@@ -588,9 +613,10 @@
     <MESSAGE value="feat: 抽奖活动流程串联" />
     <MESSAGE value="feat: 活动信息api完善，奖品列表查询" />
     <MESSAGE value="feat: 透传活动过期时间，给库存锁加上过期时间; 修改mq监听缓存为空时清空队列的错误操作，使用sku作为key来进行队列清空" />
-    <MESSAGE value="feat: 解决clear缓存更新数据库库存队列的问题" />
+    <MESSAGE value="fix: 解决clear缓存更新数据库库存队列的问题" />
     <MESSAGE value="feat: 没用的提交" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: 没用的提交" />
+    <MESSAGE value="fix: 解决clear缓存更新数据库库存队列的问题" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: 解决clear缓存更新数据库库存队列的问题" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -659,6 +685,15 @@
           <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/StrategyRepository.java</url>
           <line>261</line>
           <option name="timeStamp" value="37" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IDailyBehaviorRebateDao.java</url>
+          <line>12</line>
+          <properties class="cn.xq.infrastructure.persistent.dao.IDailyBehaviorRebateDao" method="queryDailyBehaviorRebateByBehaviorType">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="38" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
