@@ -33,7 +33,7 @@ public interface IActivityRepository {
 
     void activitySkuStockConsumeSendQueue(ActivitySkuStockKeyVO build);
 
-    ActivitySkuStockKeyVO takeQueueValue();
+    List<ActivitySkuStockKeyVO> takeQueueValue();
 
     void clearQueueValue(Long sku);
 

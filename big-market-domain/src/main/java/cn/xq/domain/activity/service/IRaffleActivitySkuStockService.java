@@ -2,6 +2,8 @@ package cn.xq.domain.activity.service;
 
 import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 
+import java.util.List;
+
 /**
  * @description: 活动sku库存处理接口
  */
@@ -13,7 +15,7 @@ public interface IRaffleActivitySkuStockService {
      * @return 奖品库存key信息
      * @throws InterruptedException 异常
      */
-    ActivitySkuStockKeyVO takeQueueValue() throws InterruptedException;
+    List<ActivitySkuStockKeyVO> takeQueueValue() throws InterruptedException;
 
     /**
      * 清空活动sku库存消耗队列

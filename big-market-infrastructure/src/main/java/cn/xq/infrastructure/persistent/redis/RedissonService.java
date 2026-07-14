@@ -178,5 +178,10 @@ public class RedissonService implements IRedisService {
         return redissonClient.getBucket(key).setIfAbsent("lock", Duration.ofMillis(millis));
     }
 
+    @Override
+    public <T> RSet<T> getSet(String key) {
+        return redissonClient.getSet(key);
+    }
+
 
 }
