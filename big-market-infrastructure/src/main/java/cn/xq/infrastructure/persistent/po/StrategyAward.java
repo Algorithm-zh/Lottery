@@ -4,12 +4,19 @@ package cn.xq.infrastructure.persistent.po;
 import java.math.BigDecimal;
 import java.util.Date;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.checkerframework.common.value.qual.ArrayLen;
 
 /**
  * 抽奖策略奖品明细配置-概率，规则
  */
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class StrategyAward {
     @Schema(description="自增ID")
     private Long id;

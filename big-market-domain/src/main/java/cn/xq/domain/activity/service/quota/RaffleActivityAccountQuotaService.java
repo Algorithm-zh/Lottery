@@ -1,6 +1,7 @@
 package cn.xq.domain.activity.service.quota;
 
 import cn.xq.domain.activity.model.aggregate.CreateQuotaOrderAggregate;
+import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
 import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
@@ -84,5 +85,15 @@ public class RaffleActivityAccountQuotaService extends AbstractRaffleActivityAcc
     @Override
     public Integer queryRaffleActivityAccountDayPartakeCount(Long activityId, String userId) {
         return activityRepository.queryRaffleActivityAccountDayPartakeCount(activityId, userId);
+    }
+
+    @Override
+    public ActivityAccountEntity queryActivityAccountEntity(Long activityId, String userId) {
+        return activityRepository.queryActivityAccountEntity(activityId, userId);
+    }
+
+    @Override
+    public Integer queryRaffleActivityAccountPartakeCount(Long activityId, String userId) {
+        return activityRepository.queryRaffleActivityAccountPartakeCount(activityId, userId);
     }
 }

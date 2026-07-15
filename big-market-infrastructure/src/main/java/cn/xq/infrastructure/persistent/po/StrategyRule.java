@@ -3,12 +3,18 @@ package cn.xq.infrastructure.persistent.po;
 
 import java.util.Date;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 抽奖策略规则
  */
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class StrategyRule {
     @Schema(description="id")
     private Long id;

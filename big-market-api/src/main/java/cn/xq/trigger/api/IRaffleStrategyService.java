@@ -4,6 +4,8 @@ import cn.xq.trigger.api.dto.RaffleAwardListRequestDTO;
 import cn.xq.trigger.api.dto.RaffleAwardListResponseDTO;
 import cn.xq.trigger.api.dto.RaffleStrategyRequestDTO;
 import cn.xq.trigger.api.dto.RaffleStrategyResponseDTO;
+import cn.xq.trigger.api.dto.RaffleStrategyRuleWeightRequestDTO;
+import cn.xq.trigger.api.dto.RaffleStrategyRuleWeightResponseDTO;
 import cn.xq.types.model.Response;
 
 import java.util.List;
@@ -26,6 +28,13 @@ public interface IRaffleStrategyService {
      * @return 奖品列表
      */
     Response<List<RaffleAwardListResponseDTO>> queryRaffleAwardList(RaffleAwardListRequestDTO requestDTO);
+
+    /**
+     * 查询策略权重配置
+     * @param  requestDTO 策略权重查询请求参数
+     * @return 权重次数和奖品列表
+     */
+    Response<List<RaffleStrategyRuleWeightResponseDTO>> queryRaffleStrategyRuleWeight(RaffleStrategyRuleWeightRequestDTO requestDTO);
 
     /**
      * 随机抽奖接口

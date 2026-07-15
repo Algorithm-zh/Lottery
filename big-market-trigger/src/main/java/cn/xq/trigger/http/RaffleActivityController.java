@@ -1,12 +1,15 @@
 package cn.xq.trigger.http;
 
+import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
 import cn.xq.domain.activity.model.entity.UserRaffleOrderEntity;
+import cn.xq.domain.activity.service.IRaffleActivityAccountQuotaService;
 import cn.xq.domain.activity.service.IRaffleActivityPartakeService;
 import cn.xq.domain.activity.service.armory.IActivityArmory;
 import cn.xq.domain.award.model.entity.UserAwardRecordEntity;
 import cn.xq.domain.award.model.vo.AwardStateVO;
 import cn.xq.domain.award.service.IAwardService;
 import cn.xq.domain.rebate.model.entity.BehaviorEntity;
+import cn.xq.domain.rebate.model.entity.BehaviorRebateOrderEntity;
 import cn.xq.domain.rebate.model.vo.BehaviorTypeVO;
 import cn.xq.domain.rebate.service.IBehaviorRebateService;
 import cn.xq.domain.strategy.model.entity.RaffleAwardEntity;
@@ -17,6 +20,8 @@ import cn.xq.trigger.api.IRaffleActivityService;
 import cn.xq.trigger.api.IRaffleStrategyService;
 import cn.xq.trigger.api.dto.ActivityDrawRequestDTO;
 import cn.xq.trigger.api.dto.ActivityDrawResponseDTO;
+import cn.xq.trigger.api.dto.UserActivityAccountRequestDTO;
+import cn.xq.trigger.api.dto.UserActivityAccountResponseDTO;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
 import cn.xq.types.model.Response;
@@ -48,6 +53,9 @@ public class RaffleActivityController implements IRaffleActivityService {
 
     @Resource
     private IRaffleActivityPartakeService raffleActivityPartakeService;//参与活动
+
+    @Resource
+    private IRaffleActivityAccountQuotaService raffleActivityAccountQuotaService;
 
     @Resource
     private IRaffleStrategy raffleStrategy; //抽奖策略
@@ -192,6 +200,63 @@ public class RaffleActivityController implements IRaffleActivityService {
                     .code(ResponseCode.UN_ERROR.getCode())
                     .info(ResponseCode.UN_ERROR.getInfo())
                     .data(false)
+                    .build();
+        }
+    }
+
+    @RequestMapping(value = "is_calender_sign_rebate", method = RequestMethod.POST)
+    @Override
+    public Response<Boolean> isCalendarSignRebate(String userId) {
+        try{
+            log.info("查询用户是否完成日历签到返利开始 userId:{}", userId);
+            String outBusinessNo = dateFormatDay.format(new Date());
+            List<BehaviorRebateOrderEntity> behaviorRebateOrderEntities = behaviorRebateService.queryOrderByOutBusinessNo(userId, outBusinessNo);
+            log.info("查询用户是否完成日历签到返利完成 userId:{} orders.size:{}", userId, behaviorRebateOrderEntities.size());
+            return Response.<Boolean>builder()
+                    .code(ResponseCode.SUCCESS.getCode())
+                    .info(ResponseCode.SUCCESS.getInfo())
+                    .data(!behaviorRebateOrderEntities.isEmpty())
+                    .build();
+        }catch (Exception e){
+            log.error("查询用户是否完成日历签到返利失败 userId:{}", userId);
+            return Response.<Boolean>builder()
+                    .code(ResponseCode.UN_ERROR.getCode())
+                    .info(ResponseCode.UN_ERROR.getInfo())
+                    .data(false)
+                    .build();
+        }
+    }
+
+    @Override
+    public Response<UserActivityAccountResponseDTO> queryUserActivityAccount(UserActivityAccountRequestDTO request) {
+        try{
+            log.info("查询用户活动账户开始 userId:{} activityId:{}", request.getUserId(), request.getActivityId());
+            // 1. 参数校验
+            if (StringUtils.isBlank(request.getUserId()) || null == request.getActivityId()){
+                throw new AppException(ResponseCode.ILLEGAL_PARAMETER.getCode(), ResponseCode.ILLEGAL_PARAMETER.getInfo());
+            }
+
+            // 2. 查询额度账户
+            ActivityAccountEntity activityAccountEntity = raffleActivityAccountQuotaService.queryActivityAccountEntity(request.getActivityId(), request.getUserId());
+            UserActivityAccountResponseDTO userActivityAccountResponseDTO = UserActivityAccountResponseDTO.builder()
+                        .totalCount(activityAccountEntity.getTotalCount())
+                        .totalCountSurplus(activityAccountEntity.getTotalCountSurplus())
+                        .dayCount(activityAccountEntity.getDayCount())
+                        .dayCountSurplus(activityAccountEntity.getDayCountSurplus())
+                        .MonthCount(activityAccountEntity.getMonthCount())
+                        .monthCountSurplus(activityAccountEntity.getMonthCountSurplus())
+                        .build();
+            log.info("查询用户活动账户完成 userId:{} activityId:{} dto:{}", request.getUserId(), request.getActivityId(), JSON.toJSONString(activityAccountEntity));
+            return Response.<UserActivityAccountResponseDTO>builder()
+                    .code(ResponseCode.SUCCESS.getCode())
+                    .info(ResponseCode.SUCCESS.getInfo())
+                    .data(userActivityAccountResponseDTO)
+                    .build();
+        }catch (Exception e){
+            log.error("查询用户活动账户失败 userId:{} activityId:{}", request.getUserId(), request.getActivityId());
+            return Response.<UserActivityAccountResponseDTO>builder()
+                    .code(ResponseCode.UN_ERROR.getCode())
+                    .info(ResponseCode.UN_ERROR.getInfo())
                     .build();
         }
     }

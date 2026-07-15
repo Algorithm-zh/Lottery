@@ -1,5 +1,6 @@
 package cn.xq.domain.activity.service;
 
+import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
 
 /**
@@ -24,4 +25,20 @@ public interface IRaffleActivityAccountQuotaService {
      * @return
      */
     Integer queryRaffleActivityAccountDayPartakeCount(Long activityId, String userId);
+
+    /**
+     * 查询抽奖次数
+     * @param activityId
+     * @param userId
+     * @return
+     */
+    ActivityAccountEntity queryActivityAccountEntity(Long activityId, String userId);
+
+    /**
+     * 查询用户已经参与抽奖次数(总)
+     * @param activityId
+     * @param userId
+     * @return
+     */
+    Integer queryRaffleActivityAccountPartakeCount(Long activityId, String userId);
 }

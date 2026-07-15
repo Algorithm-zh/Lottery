@@ -8,9 +8,12 @@ import cn.xq.domain.strategy.model.vo.RuleLogicCheckTypeVO;
 import cn.xq.domain.strategy.model.vo.RuleTreeNodeLineVO;
 import cn.xq.domain.strategy.model.vo.RuleTreeNodeVO;
 import cn.xq.domain.strategy.model.vo.RuleTreeVO;
+import cn.xq.domain.strategy.model.vo.RuleWeightVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardRuleModelVO;
 import cn.xq.domain.strategy.model.vo.StrategyAwardStockKeyVO;
 import cn.xq.domain.strategy.repository.IStrategyRepository;
+import cn.xq.domain.strategy.service.rule.chain.factory.DefaultChainFactory;
+import cn.xq.infrastructure.persistent.dao.IRaffleActivityAccountDao;
 import cn.xq.infrastructure.persistent.dao.IRaffleActivityAccountDayDao;
 import cn.xq.infrastructure.persistent.dao.IRaffleActivityDao;
 import cn.xq.infrastructure.persistent.dao.IRuleTreeDao;
@@ -19,6 +22,7 @@ import cn.xq.infrastructure.persistent.dao.IRuleTreeNodeLineDao;
 import cn.xq.infrastructure.persistent.dao.IStrategyAwardDao;
 import cn.xq.infrastructure.persistent.dao.IStrategyDao;
 import cn.xq.infrastructure.persistent.dao.IStrategyRuleDao;
+import cn.xq.infrastructure.persistent.po.RaffleActivityAccount;
 import cn.xq.infrastructure.persistent.po.RaffleActivityAccountDay;
 import cn.xq.infrastructure.persistent.po.RuleTree;
 import cn.xq.infrastructure.persistent.po.RuleTreeNode;
@@ -31,6 +35,7 @@ import cn.xq.types.common.Constants;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
 import lombok.extern.slf4j.Slf4j;
+import org.dom4j.rule.Rule;
 import org.redisson.api.RBlockingQueue;
 import org.redisson.api.RDelayedQueue;
 import org.redisson.api.RMap;
@@ -44,6 +49,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -58,6 +64,9 @@ public class StrategyRepository implements IStrategyRepository {
 
     @Resource
     private IRaffleActivityAccountDayDao raffleActivityAccountDayDao;
+
+    @Resource
+    private IRaffleActivityAccountDao raffleActivityAccountDao;
 
     @Resource
     private IStrategyDao strategyDao;
@@ -79,6 +88,7 @@ public class StrategyRepository implements IStrategyRepository {
 
     @Resource
     private IRuleTreeNodeLineDao ruleTreeNodeLineDao;
+
 
     @Override
     public List<StrategyAwardEntity> queryStrategyAwardList(Long strategyId) {
@@ -384,6 +394,65 @@ public class StrategyRepository implements IStrategyRepository {
             resultMap.put(treeId, ruleValue);
         }
         return resultMap;
+    }
+
+    @Override
+    public Integer queryActivityAccountTotalUseCount(String userId, Long strategyId) {
+        Long activityId = raffleActivityDao.queryActivityIdByStrategyId(strategyId);
+        RaffleActivityAccount raffleActivityAccount = raffleActivityAccountDao.queryActivityAccountByUserId(RaffleActivityAccount.builder()
+                .userId(userId)
+                .activityId(activityId)
+                .build());
+        return raffleActivityAccount.getTotalCount() - raffleActivityAccount.getTotalCountSurplus();
+    }
+
+    @Override
+    public List<RuleWeightVO> queryAwardRuleWeight(Long strategyId) {
+        String cacheKey = Constants.RedisKey.STRATEGY_RULE_WEIGHT_KEY + strategyId;
+        List<RuleWeightVO> ruleWeightVOS = redisService.getValue(cacheKey);
+        if(null != ruleWeightVOS){
+            return ruleWeightVOS;
+        }
+        ruleWeightVOS = new ArrayList<>();
+
+        // 1. 查询权重规则配置
+        StrategyRule strategyRuleReq = StrategyRule.builder()
+                .strategyId(strategyId)
+                .ruleModel(DefaultChainFactory.LogicModel.RULE_WEIGHT.getCode())
+                .build();
+        String ruleValue = strategyRuleDao.queryStrategyRuleValue(strategyRuleReq);
+        // 2. 借助实体对象转换规则
+        StrategyRuleEntity strategyRuleEntity = StrategyRuleEntity.builder()
+                .ruleModel(DefaultChainFactory.LogicModel.RULE_WEIGHT.getCode())
+                .ruleValue(ruleValue)
+                .build();
+        Map<String, List<Integer>> ruleWeightValues = strategyRuleEntity.getRuleWeightValues();
+
+        Set<String> ruleWeightKeys = ruleWeightValues.keySet();
+        for (String ruleWeightKey : ruleWeightKeys) {
+            List<Integer> awardIds = ruleWeightValues.get(ruleWeightKey);
+            List<RuleWeightVO.Award> awardList = new ArrayList<>();
+            for (Integer awardId : awardIds) {
+                StrategyAward strategyAwardReq = StrategyAward.builder()
+                        .strategyId(strategyId)
+                        .awardId(awardId)
+                        .build();
+                StrategyAward strategyAward = strategyAwardDao.queryStrategyAward(strategyAwardReq);
+                awardList.add(RuleWeightVO.Award.builder()
+                        .awardId(strategyAward.getAwardId())
+                        .awardTitle(strategyAward.getAwardTitle())
+                        .build());
+            }
+
+            ruleWeightVOS.add(RuleWeightVO.builder()
+                    .ruleValue(ruleValue)
+                    .weight(Integer.valueOf(ruleWeightKey.split(Constants.COLON)[0]))
+                    .awardIds(awardIds)
+                    .awardList(awardList)
+                    .build());
+        }
+        redisService.setValue(cacheKey, ruleWeightVOS);
+        return ruleWeightVOS;
     }
 
 }

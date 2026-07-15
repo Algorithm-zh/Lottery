@@ -90,6 +90,7 @@ public class BehaviorRebateRepository implements IBehaviorRebateRepository {
                                                 .rebateDesc(behaviorRebateOrderEntity.getRebateDesc())
                                                 .rebateType(behaviorRebateOrderEntity.getRebateType())
                                                 .rebateConfig(behaviorRebateOrderEntity.getRebateConfig())
+                                                .outBusinessNo(behaviorRebateOrderEntity.getOutBusinessNo())
                                                 .bizId(behaviorRebateOrderEntity.getBizId())
                                                 .build();
                         userBehaviorRebateOrderDao.insert(userBehaviorRebateOrder);
@@ -135,5 +136,31 @@ public class BehaviorRebateRepository implements IBehaviorRebateRepository {
                 }
             });
         }
+    }
+
+    @Override
+    public List<BehaviorRebateOrderEntity> queryOrderByOutBusinessNo(String userId, String outBusinessNo) {
+        // 1. 请求对象
+        UserBehaviorRebateOrder userBehaviorRebateOrder = UserBehaviorRebateOrder.builder()
+                .userId(userId)
+                .outBusinessNo(outBusinessNo)
+                .build();
+        List<UserBehaviorRebateOrder> userBehaviorRebateOrderList = userBehaviorRebateOrderDao.queryOrderByOutBusinessNo(userBehaviorRebateOrder);
+
+        List<BehaviorRebateOrderEntity> behaviorRebateOrderEntities = new ArrayList<>();
+        for (UserBehaviorRebateOrder behaviorRebateOrder : userBehaviorRebateOrderList) {
+            BehaviorRebateOrderEntity behaviorRebateOrderEntity = BehaviorRebateOrderEntity.builder()
+                        .userId(behaviorRebateOrder.getUserId())
+                        .orderId(behaviorRebateOrder.getOrderId())
+                        .behaviorType(behaviorRebateOrder.getBehaviorType())
+                        .rebateDesc(behaviorRebateOrder.getRebateDesc())
+                        .rebateType(behaviorRebateOrder.getRebateType())
+                        .rebateConfig(behaviorRebateOrder.getRebateConfig())
+                        .outBusinessNo(behaviorRebateOrder.getOutBusinessNo())
+                        .bizId(behaviorRebateOrder.getBizId())
+                        .build();
+            behaviorRebateOrderEntities.add(behaviorRebateOrderEntity);
+        }
+        return behaviorRebateOrderEntities;
     }
 }

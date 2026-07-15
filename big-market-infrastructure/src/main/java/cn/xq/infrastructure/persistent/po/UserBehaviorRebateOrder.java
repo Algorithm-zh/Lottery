@@ -30,6 +30,8 @@ public class UserBehaviorRebateOrder {
     private String rebateType;
     @Schema(description="返利配置【sku值，积分值】")
     private String rebateConfig;
+    @Schema(description="业务防重ID - 外部透传，方便查询使用")
+    private String outBusinessNo;
     @Schema(description="业务ID - 拼接的唯一值")
     private String bizId;
     @Schema(description="创建时间")

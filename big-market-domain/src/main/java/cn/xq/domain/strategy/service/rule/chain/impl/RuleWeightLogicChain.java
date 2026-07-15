@@ -54,6 +54,9 @@ public class RuleWeightLogicChain extends AbstractLogicChain {
         List<Long> analyticalSortedKeys = new ArrayList<>(analyticalValueGroup.keySet());
         Collections.sort(analyticalSortedKeys);
 
+        // 查询用户的抽奖次数
+        Integer userScore = repository.queryActivityAccountTotalUseCount(userId, strategyId);
+
         // 3.找出最小符合的值，比如[4500积分，能找到4000:102,103,104,105], [5500积分，能找到5000:102,103,104,105,106,107], [6000积分，能找到6000:102,103,104,105,106,107,108,109]
         Long nextValue = analyticalSortedKeys.stream()
                 .filter(key -> userScore >= key)
