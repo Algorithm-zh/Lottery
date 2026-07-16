@@ -41,6 +41,7 @@ import cn.xq.types.exception.AppException;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RBlockingQueue;
 import org.redisson.api.RDelayedQueue;
+import org.redisson.api.RLock;
 import org.redisson.api.RSet;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Repository;
@@ -141,49 +142,54 @@ public class ActivityRepository implements IActivityRepository {
 
     @Override
     public void doSaveOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate) {
-        // 订单对象
-        ActivityOrderEntity activityOrderEntity = createQuotaOrderAggregate.getActivityOrderEntity();
-        RaffleActivityOrder raffleActivityOrder = new RaffleActivityOrder();
-        raffleActivityOrder.setUserId(activityOrderEntity.getUserId());
-        raffleActivityOrder.setSku(activityOrderEntity.getSku());
-        raffleActivityOrder.setActivityId(activityOrderEntity.getActivityId());
-        raffleActivityOrder.setActivityName(activityOrderEntity.getActivityName());
-        raffleActivityOrder.setStrategyId(activityOrderEntity.getStrategyId());
-        raffleActivityOrder.setOrderId(activityOrderEntity.getOrderId());
-        raffleActivityOrder.setOrderTime(activityOrderEntity.getOrderTime());
-        raffleActivityOrder.setTotalCount(activityOrderEntity.getTotalCount());
-        raffleActivityOrder.setDayCount(activityOrderEntity.getDayCount());
-        raffleActivityOrder.setMonthCount(activityOrderEntity.getMonthCount());
-        raffleActivityOrder.setState(activityOrderEntity.getState().getCode());
-        raffleActivityOrder.setOutBusinessNo(activityOrderEntity.getOutBusinessNo());
-
-        // 账户对象 - 总
-        RaffleActivityAccount raffleActivityAccount = new RaffleActivityAccount();
-        raffleActivityAccount.setUserId(createQuotaOrderAggregate.getUserId());
-        raffleActivityAccount.setActivityId(createQuotaOrderAggregate.getActivityId());
-        raffleActivityAccount.setTotalCount(createQuotaOrderAggregate.getTotalCount());
-        raffleActivityAccount.setTotalCountSurplus(createQuotaOrderAggregate.getTotalCount());
-        raffleActivityAccount.setDayCount(createQuotaOrderAggregate.getDayCount());
-        raffleActivityAccount.setDayCountSurplus(createQuotaOrderAggregate.getDayCount());
-        raffleActivityAccount.setMonthCount(createQuotaOrderAggregate.getMonthCount());
-        raffleActivityAccount.setMonthCountSurplus(createQuotaOrderAggregate.getMonthCount());
-
-        // 账户对象 - 月
-        RaffleActivityAccountMonth raffleActivityAccountMonth = new RaffleActivityAccountMonth();
-        raffleActivityAccountMonth.setUserId(createQuotaOrderAggregate.getUserId());
-        raffleActivityAccountMonth.setActivityId(createQuotaOrderAggregate.getActivityId());
-        raffleActivityAccountMonth.setMonth(raffleActivityAccountMonth.currentMonth());
-        raffleActivityAccountMonth.setMonthCount(createQuotaOrderAggregate.getMonthCount());
-        raffleActivityAccountMonth.setMonthCountSurplus(createQuotaOrderAggregate.getMonthCount());
-
-        // 账户对象 - 日
-        RaffleActivityAccountDay raffleActivityAccountDay = new RaffleActivityAccountDay();
-        raffleActivityAccountDay.setUserId(createQuotaOrderAggregate.getUserId());
-        raffleActivityAccountDay.setActivityId(createQuotaOrderAggregate.getActivityId());
-        raffleActivityAccountDay.setDay(raffleActivityAccountDay.currentDay());
-        raffleActivityAccountDay.setDayCount(createQuotaOrderAggregate.getDayCount());
-        raffleActivityAccountDay.setDayCountSurplus(createQuotaOrderAggregate.getDayCount());
+        // 为了防止并发的问题，这里使用分布式锁来防止更新账户余额失败然后插入的时候有人已经插了导致插入失败的问题
+        // 之前的方式也可以，插入失败的时候会回滚, 但是存在效率的问题，所以这里进行了优化
+        RLock lock = redisService.getLock(Constants.RedisKey.ACTIVITY_ACCOUNT_LOCK + createQuotaOrderAggregate.getUserId() + Constants.UNDERLINE + createQuotaOrderAggregate.getActivityId());
         try{
+            lock.lock(3, TimeUnit.SECONDS);
+            // 订单对象
+            ActivityOrderEntity activityOrderEntity = createQuotaOrderAggregate.getActivityOrderEntity();
+            RaffleActivityOrder raffleActivityOrder = new RaffleActivityOrder();
+            raffleActivityOrder.setUserId(activityOrderEntity.getUserId());
+            raffleActivityOrder.setSku(activityOrderEntity.getSku());
+            raffleActivityOrder.setActivityId(activityOrderEntity.getActivityId());
+            raffleActivityOrder.setActivityName(activityOrderEntity.getActivityName());
+            raffleActivityOrder.setStrategyId(activityOrderEntity.getStrategyId());
+            raffleActivityOrder.setOrderId(activityOrderEntity.getOrderId());
+            raffleActivityOrder.setOrderTime(activityOrderEntity.getOrderTime());
+            raffleActivityOrder.setTotalCount(activityOrderEntity.getTotalCount());
+            raffleActivityOrder.setDayCount(activityOrderEntity.getDayCount());
+            raffleActivityOrder.setMonthCount(activityOrderEntity.getMonthCount());
+            raffleActivityOrder.setState(activityOrderEntity.getState().getCode());
+            raffleActivityOrder.setOutBusinessNo(activityOrderEntity.getOutBusinessNo());
+
+            // 账户对象 - 总
+            RaffleActivityAccount raffleActivityAccount = new RaffleActivityAccount();
+            raffleActivityAccount.setUserId(createQuotaOrderAggregate.getUserId());
+            raffleActivityAccount.setActivityId(createQuotaOrderAggregate.getActivityId());
+            raffleActivityAccount.setTotalCount(createQuotaOrderAggregate.getTotalCount());
+            raffleActivityAccount.setTotalCountSurplus(createQuotaOrderAggregate.getTotalCount());
+            raffleActivityAccount.setDayCount(createQuotaOrderAggregate.getDayCount());
+            raffleActivityAccount.setDayCountSurplus(createQuotaOrderAggregate.getDayCount());
+            raffleActivityAccount.setMonthCount(createQuotaOrderAggregate.getMonthCount());
+            raffleActivityAccount.setMonthCountSurplus(createQuotaOrderAggregate.getMonthCount());
+
+            // 账户对象 - 月
+            RaffleActivityAccountMonth raffleActivityAccountMonth = new RaffleActivityAccountMonth();
+            raffleActivityAccountMonth.setUserId(createQuotaOrderAggregate.getUserId());
+            raffleActivityAccountMonth.setActivityId(createQuotaOrderAggregate.getActivityId());
+            raffleActivityAccountMonth.setMonth(raffleActivityAccountMonth.currentMonth());
+            raffleActivityAccountMonth.setMonthCount(createQuotaOrderAggregate.getMonthCount());
+            raffleActivityAccountMonth.setMonthCountSurplus(createQuotaOrderAggregate.getMonthCount());
+
+            // 账户对象 - 日
+            RaffleActivityAccountDay raffleActivityAccountDay = new RaffleActivityAccountDay();
+            raffleActivityAccountDay.setUserId(createQuotaOrderAggregate.getUserId());
+            raffleActivityAccountDay.setActivityId(createQuotaOrderAggregate.getActivityId());
+            raffleActivityAccountDay.setDay(raffleActivityAccountDay.currentDay());
+            raffleActivityAccountDay.setDayCount(createQuotaOrderAggregate.getDayCount());
+            raffleActivityAccountDay.setDayCountSurplus(createQuotaOrderAggregate.getDayCount());
+
             // 以用户id作为切分键，通过dbRouter设定路由,[这样保证下面的操作，都是同一链接下，也就保证了事务】
             dbRouter.doRouter(createQuotaOrderAggregate.getUserId());
             // 编程式事务
@@ -191,14 +197,13 @@ public class ActivityRepository implements IActivityRepository {
                 try{
                     // 1. 写入订单
                     raffleActivityOrderDao.insert(raffleActivityOrder);
-                    // 2. 更新账户
-                    int count = raffleActivityAccountDao.updateAccountQuota(raffleActivityAccount);
-                    // 3. 创建账户 - 更新为0，则账户不存在，创建新账户
-                    if(0 == count){
+                    // 2. 更新账户 - 总
+                    RaffleActivityAccount raffleActivityAccountRes = raffleActivityAccountDao.queryAccountByUserId(raffleActivityAccount);
+                    if(null == raffleActivityAccountRes){
                         raffleActivityAccountDao.insert(raffleActivityAccount);
-                        // 如果插入失败了主键冲突那就失败再重试（就是会存在你更新的时候还没有，然后count=0，然后另一个人插入了，这里就会出现冲突）
+                    }else{
+                        raffleActivityAccountDao.updateAccountQuota(raffleActivityAccount);
                     }
-
                     // 更新月账户和日账户
                     raffleActivityAccountMonthDao.addAccountQuota(raffleActivityAccountMonth);
                     raffleActivityAccountDayDao.addAccountQuota(raffleActivityAccountDay);
@@ -212,6 +217,7 @@ public class ActivityRepository implements IActivityRepository {
             });
         }finally {
             dbRouter.clear();
+            lock.unlock();
         }
 
     }

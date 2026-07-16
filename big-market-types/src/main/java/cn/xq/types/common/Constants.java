@@ -18,6 +18,8 @@ public class Constants {
 
         public static String ACTIVITY_COUNT_KEY = "big_market_activity_count_key_";
 
+        public static String ACTIVITY_ACCOUNT_LOCK = "activity_account_lock_";
+
         public static String STRATEGY_KEY = "big_market_strategy_key_";
 
         public static String STRATEGY_AWARD_KEY = "big_market_strategy_award_key_";

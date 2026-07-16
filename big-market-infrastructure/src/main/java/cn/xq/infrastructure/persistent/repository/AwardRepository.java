@@ -25,11 +25,13 @@ import cn.xq.types.exception.AppException;
 import cn.xq.types.model.Response;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
+import org.redisson.api.RLock;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import javax.annotation.Resource;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @description: 奖品存储服务
@@ -161,15 +163,19 @@ public class AwardRepository implements IAwardRepository {
                 .accountStatus(AccountStateVO.open.getCode())
                 .build();
 
+        RLock lock = redisService.getLock(Constants.RedisKey.ACTIVITY_ACCOUNT_LOCK + userId);
         try{
+            lock.lock(3, TimeUnit.SECONDS);
             dbRouter.doRouter(userId);
             transactionTemplate.execute(status -> {
                 try{
 
                     // 更新积分 || 创建积分账户
-                    int updateAccountCount = userCreditAccountDao.updateAddAmount(userCreditAccountReq);
-                    if(0 == updateAccountCount){// 0 表示没有更新到数据，即首次插入
+                    UserCreditAccount userCreditAccount = userCreditAccountDao.queryUserCreditAccount(userCreditAccountReq);
+                    if(null == userCreditAccount){
                         userCreditAccountDao.insert(userCreditAccountReq);
+                    }else{
+                        userCreditAccountDao.updateAddAmount(userCreditAccountReq);
                     }
 
                     // 更新奖品记录 - 将对应的中奖记录从create更新为completed
@@ -187,6 +193,7 @@ public class AwardRepository implements IAwardRepository {
             });
         }finally {
             dbRouter.clear();
+            lock.unlock();
         }
 
     }

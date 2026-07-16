@@ -16,6 +16,8 @@ public interface IRaffleActivityAccountDao {
 
     int updateAccountQuota(RaffleActivityAccount raffleActivityAccount);
 
+    RaffleActivityAccount queryAccountByUserId(RaffleActivityAccount raffleActivityAccount);
+
     void insert(RaffleActivityAccount raffleActivityAccount);
 
     @DBRouter
