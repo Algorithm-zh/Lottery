@@ -1,17 +1,25 @@
 package cn.xq.infrastructure.persistent.repository;
 
 import cn.bugstack.middleware.db.router.strategy.IDBRouterStrategy;
+import cn.xq.domain.award.model.aggregate.GiveOutPrizesAggregate;
 import cn.xq.domain.award.model.aggregate.UserAwardRecordAggregate;
 import cn.xq.domain.award.model.entity.TaskEntity;
 import cn.xq.domain.award.model.entity.UserAwardRecordEntity;
+import cn.xq.domain.award.model.entity.UserCreditAwardEntity;
+import cn.xq.domain.award.model.vo.AccountStateVO;
 import cn.xq.domain.award.repository.IAwardRepository;
 import cn.xq.infrastructure.event.EventPublisher;
+import cn.xq.infrastructure.persistent.dao.IAwardDao;
 import cn.xq.infrastructure.persistent.dao.ITaskDao;
 import cn.xq.infrastructure.persistent.dao.IUserAwardRecordDao;
+import cn.xq.infrastructure.persistent.dao.IUserCreditAccountDao;
 import cn.xq.infrastructure.persistent.dao.IUserRaffleOrderDao;
 import cn.xq.infrastructure.persistent.po.Task;
 import cn.xq.infrastructure.persistent.po.UserAwardRecord;
+import cn.xq.infrastructure.persistent.po.UserCreditAccount;
 import cn.xq.infrastructure.persistent.po.UserRaffleOrder;
+import cn.xq.infrastructure.persistent.redis.IRedisService;
+import cn.xq.types.common.Constants;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
 import cn.xq.types.model.Response;
@@ -34,6 +42,12 @@ public class AwardRepository implements IAwardRepository {
     private ITaskDao taskDao;
 
     @Resource
+    private IAwardDao awardDao;
+
+    @Resource
+    private IUserCreditAccountDao userCreditAccountDao;
+
+    @Resource
     private IUserAwardRecordDao userAwardRecordDao;
 
     @Resource
@@ -41,6 +55,9 @@ public class AwardRepository implements IAwardRepository {
 
     @Resource
     private IDBRouterStrategy dbRouter;
+
+    @Resource
+    private IRedisService redisService;
 
     @Resource
     private TransactionTemplate transactionTemplate;
@@ -116,5 +133,73 @@ public class AwardRepository implements IAwardRepository {
             log.error("写入中奖记录， 发生mq消息失败 userId:{} topic: {}", userId, task.getTopic());
             taskDao.updateTaskSendMessageFail(task);
         }
+    }
+
+    @Override
+    public String queryAwardConfig(Integer awardId) {
+        return awardDao.queryAwardConfigByAwardId(awardId);
+    }
+
+    @Override
+    public void saveGiveOutPrizesAggregate(GiveOutPrizesAggregate giveOutPrizesAggregate) {
+        String userId = giveOutPrizesAggregate.getUserId();
+        UserCreditAwardEntity userCreditAwardEntity = giveOutPrizesAggregate.getUserCreditAwardEntity();
+        UserAwardRecordEntity userAwardRecordEntity = giveOutPrizesAggregate.getUserAwardRecordEntity();
+
+        // 更新发奖记录
+        UserAwardRecord userAwardRecordReq = UserAwardRecord.builder()
+                .userId(userId)
+                .orderId(userAwardRecordEntity.getOrderId())
+                .awardState(userAwardRecordEntity.getAwardState().getCode())
+                .build();
+
+        // 更新用户积分 【首次则插入数据】
+        UserCreditAccount userCreditAccountReq = UserCreditAccount.builder()
+                .userId(userCreditAwardEntity.getUserId())
+                .totalAmount(userCreditAwardEntity.getCreditAmount())
+                .availableAmount(userCreditAwardEntity.getCreditAmount())
+                .accountStatus(AccountStateVO.open.getCode())
+                .build();
+
+        try{
+            dbRouter.doRouter(userId);
+            transactionTemplate.execute(status -> {
+                try{
+
+                    // 更新积分 || 创建积分账户
+                    int updateAccountCount = userCreditAccountDao.updateAddAmount(userCreditAccountReq);
+                    if(0 == updateAccountCount){// 0 表示没有更新到数据，即首次插入
+                        userCreditAccountDao.insert(userCreditAccountReq);
+                    }
+
+                    // 更新奖品记录 - 将对应的中奖记录从create更新为completed
+                    int updateAwardCount = userAwardRecordDao.updateAwardRecordCompletedState(userAwardRecordReq);
+                    if(0 == updateAwardCount){
+                        log.warn("更新中奖记录，重复更新拦截 userId:{} giveOutPrizesAggregate:{}", userId, JSON.toJSONString(giveOutPrizesAggregate));
+                        status.setRollbackOnly();
+                    }
+                    return 1;
+                }catch (DuplicateKeyException e){
+                    status.setRollbackOnly();
+                    log.error("更新中奖记录， 唯一索引冲突 userId:{} activityId: {} awardId: {}", userId, userAwardRecordEntity.getActivityId(), userAwardRecordEntity.getAwardId());
+                    throw new AppException(ResponseCode.INDEX_DUP.getCode(), e);
+                }
+            });
+        }finally {
+            dbRouter.clear();
+        }
+
+    }
+
+    @Override
+    public String queryAwardKey(Integer awardId) {
+        String cacheKey = Constants.RedisKey.AWARD_KEY + awardId;
+        String awardKey = redisService.getValue(cacheKey);
+        if(null != awardKey){
+            return awardKey;
+        }
+        awardKey = awardDao.queryAwardKeyByAwardId(awardId);
+        redisService.setValue(cacheKey, awardKey);
+        return awardKey;
     }
 }

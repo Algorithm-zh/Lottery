@@ -54,6 +54,8 @@ public class DefaultChainFactory {
     public static class StrategyAwardVO{
         private Integer awardId;
         private String logicModel;
+        /** 抽奖奖品规则*/
+        private String awardRuleValue;
     }
 
     @Getter
