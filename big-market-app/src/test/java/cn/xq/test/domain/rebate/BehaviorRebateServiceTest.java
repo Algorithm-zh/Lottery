@@ -30,7 +30,7 @@ public class BehaviorRebateServiceTest {
         BehaviorEntity behaviorEntity = BehaviorEntity.builder()
                 .userId("xiaofuge")
                 .behaviorTypeVO(BehaviorTypeVO.SING)
-                .outBusinessNo("20260707")
+                .outBusinessNo("20260720")
                 .build();
         List<String> orderIds = behaviorRebateService.createOrder(behaviorEntity);
         log.info("请求参数: {}", JSON.toJSONString(behaviorEntity));
