@@ -69,4 +69,9 @@ public class CreditAdjustService implements ICreditAdjustService{
         log.info("增加账户积分额度成功 userId:{} tradeName:{} amount:{}", tradeEntity.getUserId(), tradeEntity.getTradeName(), tradeEntity.getAmount());
         return creditOrderEntity.getOrderId();
     }
+
+    @Override
+    public CreditAccountEntity queryUserCreditAccount(String userId) {
+        return creditRepository.queryUserCreditAccount(userId);
+    }
 }

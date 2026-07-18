@@ -2,15 +2,7 @@ package cn.xq.domain.activity.repository;
 
 import cn.xq.domain.activity.model.aggregate.CreatePartakeOrderAggregate;
 import cn.xq.domain.activity.model.aggregate.CreateQuotaOrderAggregate;
-import cn.xq.domain.activity.model.entity.ActivityAccountDayEntity;
-import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
-import cn.xq.domain.activity.model.entity.ActivityAccountMonthEntity;
-import cn.xq.domain.activity.model.entity.ActivityCountEntity;
-import cn.xq.domain.activity.model.entity.ActivityEntity;
-import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
-import cn.xq.domain.activity.model.entity.DeliveryOrderEntity;
-import cn.xq.domain.activity.model.entity.PartakeRaffleActivityEntity;
-import cn.xq.domain.activity.model.entity.UserRaffleOrderEntity;
+import cn.xq.domain.activity.model.entity.*;
 import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 
 import java.util.Date;
@@ -63,4 +55,9 @@ public interface IActivityRepository {
     Integer queryRaffleActivityAccountPartakeCount(Long activityId, String userId);
 
     void updateOrder(DeliveryOrderEntity deliveryOrderEntity);
+
+    UnpaidActivityOrderEntity queryUnpaidActivityOrder(SkuRechargeEntity skuRechargeEntity);
+
+    List<SkuProductEntity> querySkuProductEntityListByActivityId(Long activityId);
+
 }

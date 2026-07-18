@@ -1,5 +1,6 @@
 package cn.xq.domain.credit.service;
 
+import cn.xq.domain.credit.model.entity.CreditAccountEntity;
 import cn.xq.domain.credit.model.entity.TradeEntity;
 
 /**
@@ -13,4 +14,11 @@ public interface ICreditAdjustService {
      * @return 单号
      */
     String createOrder(TradeEntity tradeEntity);
+
+    /**
+     * 查询用户积分账户
+     * @param userId 用户ID
+     * @return 积分账户
+     */
+    CreditAccountEntity queryUserCreditAccount(String userId);
 }

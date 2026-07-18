@@ -132,4 +132,22 @@ public class CreditRepository implements ICreditRepository {
             taskDao.updateTaskSendMessageFail(task);
         }
     }
+
+    @Override
+    public CreditAccountEntity queryUserCreditAccount(String userId) {
+
+        try{
+            dbRouter.doRouter(userId);
+            UserCreditAccount userCreditAccount = userCreditAccountDao.queryUserCreditAccount(UserCreditAccount
+                    .builder()
+                    .userId(userId)
+                    .build());
+            return CreditAccountEntity.builder()
+                   .userId(userCreditAccount.getUserId())
+                   .adjustAmount(userCreditAccount.getAvailableAmount())
+                   .build();
+        }finally {
+            dbRouter.clear();
+        }
+    }
 }
