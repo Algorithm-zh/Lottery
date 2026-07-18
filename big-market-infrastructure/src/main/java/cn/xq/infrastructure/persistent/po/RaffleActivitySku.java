@@ -1,6 +1,7 @@
 package cn.xq.infrastructure.persistent.po;
 
 
+import java.math.BigDecimal;
 import java.util.Date;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -22,6 +23,8 @@ public class RaffleActivitySku {
     private Integer stockCount;
     @Schema(description="剩余库存")
     private Integer stockCountSurplus;
+    @Schema(description = "商品金额【积分】")
+    private BigDecimal productAmount;
     @Schema(description="创建时间")
     private Date createTime;
     @Schema(description="更新时间")

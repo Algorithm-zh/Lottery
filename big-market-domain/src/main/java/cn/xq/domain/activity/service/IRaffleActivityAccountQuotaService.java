@@ -1,7 +1,9 @@
 package cn.xq.domain.activity.service;
 
 import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
+import cn.xq.domain.activity.model.entity.DeliveryOrderEntity;
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
+import cn.xq.domain.activity.model.entity.UnpaidActivityOrderEntity;
 
 /**
  * @description: 抽奖活动订单接口
@@ -16,7 +18,13 @@ public interface IRaffleActivityAccountQuotaService {
      * @param skuRechargeEntity 活动商品充值实体对象
      * @return 活动ID
      */
-    String createOrder(SkuRechargeEntity skuRechargeEntity);
+    UnpaidActivityOrderEntity createOrder(SkuRechargeEntity skuRechargeEntity);
+
+    /**
+     * 更新订单状态
+     * @param deliveryOrderEntity
+     */
+    void updateOrder(DeliveryOrderEntity deliveryOrderEntity);
 
     /**
      * 查询用户当天已经参与抽奖次数

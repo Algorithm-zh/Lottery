@@ -68,7 +68,7 @@ public abstract class AbstractRaffleActivityPartake implements IRaffleActivityPa
         createPartakeOrderAggregate.setUserRaffleOrderEntity(userRaffleOrder);
 
         // 7. 保存聚合对象
-        activityRepository.saveCreatePartakeOrderAggreate(createPartakeOrderAggregate);
+        activityRepository.saveCreatePartakeOrderAggregate(createPartakeOrderAggregate);
 
         return userRaffleOrder;
     }

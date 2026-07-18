@@ -2,14 +2,7 @@ package cn.xq.domain.activity.repository;
 
 import cn.xq.domain.activity.model.aggregate.CreatePartakeOrderAggregate;
 import cn.xq.domain.activity.model.aggregate.CreateQuotaOrderAggregate;
-import cn.xq.domain.activity.model.entity.ActivityAccountDayEntity;
-import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
-import cn.xq.domain.activity.model.entity.ActivityAccountMonthEntity;
-import cn.xq.domain.activity.model.entity.ActivityCountEntity;
-import cn.xq.domain.activity.model.entity.ActivityEntity;
-import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
-import cn.xq.domain.activity.model.entity.PartakeRaffleActivityEntity;
-import cn.xq.domain.activity.model.entity.UserRaffleOrderEntity;
+import cn.xq.domain.activity.model.entity.*;
 import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 
 import java.util.Date;
@@ -25,7 +18,9 @@ public interface IActivityRepository {
 
     ActivityCountEntity queryRaffleActivityCountByActivityCountId(Long activityCountId);
 
-    void doSaveOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate);
+    void doSaveNoPayOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate);
+
+    void doSaveCreditPayOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate);
 
     void cacheActivitySkuStockCount(String cacheKey, Integer stockCount);
 
@@ -41,7 +36,7 @@ public interface IActivityRepository {
 
     void clearActivitySkuStock(Long sku);
 
-    void saveCreatePartakeOrderAggreate(CreatePartakeOrderAggregate createPartakeOrderAggregate);
+    void saveCreatePartakeOrderAggregate(CreatePartakeOrderAggregate createPartakeOrderAggregate);
 
     UserRaffleOrderEntity queryNoUsedRaffleOrder(PartakeRaffleActivityEntity partakeRaffleActivityEntity);
 
@@ -58,4 +53,11 @@ public interface IActivityRepository {
     ActivityAccountEntity queryActivityAccountEntity(Long activityId, String userId);
 
     Integer queryRaffleActivityAccountPartakeCount(Long activityId, String userId);
+
+    void updateOrder(DeliveryOrderEntity deliveryOrderEntity);
+
+    UnpaidActivityOrderEntity queryUnpaidActivityOrder(SkuRechargeEntity skuRechargeEntity);
+
+    List<SkuProductEntity> querySkuProductEntityListByActivityId(Long activityId);
+
 }

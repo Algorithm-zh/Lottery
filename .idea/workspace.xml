@@ -4,15 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75750ffa-1b78-404a-ac56-3e7848104683" name="Changes" comment="feat: 规则完善和应用接口实现 &#10;主要是三个接口：&#10;1. 查询剩余抽奖次数&#10;2. 查询今日是否已经签到&#10;3. 查询权重配置及用户的总抽奖次数">
+    <list default="true" id="75750ffa-1b78-404a-ac56-3e7848104683" name="Changes" comment="fix: 增加redis锁，账户修改前的查询判断，避免产生间隙锁问题">
+      <change afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductResponseDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductShopCartRequestDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/model/entity/SkuProductEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/model/entity/UnpaidActivityOrderEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/IRaffleActivitySkuProductService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/product/RaffleActivitySkuProductService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/raffle_activity_account_mapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/raffle_activity_account_mapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/user_credit_account_mapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/user_credit_account_mapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IRaffleActivityAccountDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IRaffleActivityAccountDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IUserCreditAccountDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IUserCreditAccountDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/IRaffleActivityService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/IRaffleActivityService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/raffle_activity_order_mapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/raffle_activity_order_mapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/domain/activity/RaffleActivityAccountQuotaServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/domain/activity/RaffleActivityAccountQuotaServiceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/trigger/RaffleActivityControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/trigger/RaffleActivityControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/repository/IActivityRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/repository/IActivityRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/IRaffleActivityAccountQuotaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/IRaffleActivityAccountQuotaService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/quota/AbstractRaffleActivityAccountQuota.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/quota/AbstractRaffleActivityAccountQuota.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/repository/ICreditRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/repository/ICreditRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/CreditAdjustService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/CreditAdjustService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/ICreditAdjustService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/ICreditAdjustService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IRaffleActivityOrderDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IRaffleActivityOrderDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/AwardRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/AwardRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-types/src/main/java/cn/xq/types/common/Constants.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-types/src/main/java/cn/xq/types/common/Constants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/CreditRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/CreditRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleActivityController.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleActivityController.java" afterDir="false" />
     </list>
     <list id="d3833862-01b8-49b2-8918-834dc8aeaec6" name="昨天的代码" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -21,7 +34,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="298" />
+    <option name="cachedIndexableFilesCount" value="328" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -34,6 +47,12 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PUSH_TAGS">
+      <GitPushTagMode>
+        <option name="argument" value="--tags" />
+        <option name="title" value="All" />
+      </GitPushTagMode>
+    </option>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
         <entry key="$PROJECT_DIR$" value="master" />
@@ -41,6 +60,18 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Algorithm-zh&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:Algorithm-zh/Lottery.git&quot;,
+    &quot;accountId&quot;: &quot;afad4de3-5b68-4eed-9f7e-d84e796d4265&quot;
+  }
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/spring-aop/5.3.27/spring-aop-5.3.27-sources.jar!/org/springframework/aop/framework/CglibAopProxy.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/spring-test/5.3.27/spring-test-5.3.27-sources.jar!/org/springframework/test/context/junit4/SpringJUnit4ClassRunner.java" root0="SKIP_INSPECTION" />
@@ -71,17 +102,21 @@
     "JUnit.AwardDaoTest.executor": "Run",
     "JUnit.AwardDaoTest.test_queryAwardList.executor": "Run",
     "JUnit.AwardServiceTest.test_saveUserAwardRecord.executor": "Run",
-    "JUnit.BehaviorRebateServiceTest.test_createOrder.executor": "Debug",
+    "JUnit.BehaviorRebateServiceTest.test_createOrder.executor": "Run",
+    "JUnit.CreditAdjustServiceTest.test_createOrder_forward.executor": "Run",
     "JUnit.LogicChainTest.test_LogicChain_rule_blacklist.executor": "Run",
     "JUnit.LogicChainTest.test_LogicChain_rule_default.executor": "Run",
     "JUnit.LogicChainTest.test_LogicChain_rule_weight.executor": "Run",
     "JUnit.LogicTreeTest.test_tree_rule.executor": "Run",
     "JUnit.RaffleActivityControllerTest.test_armory.executor": "Run",
     "JUnit.RaffleActivityControllerTest.test_calendarSignRebate.executor": "Run",
+    "JUnit.RaffleActivityControllerTest.test_creditPayExchangeSku.executor": "Run",
     "JUnit.RaffleActivityControllerTest.test_draw.executor": "Run",
     "JUnit.RaffleActivityControllerTest.test_draw_blacklist.executor": "Run",
     "JUnit.RaffleActivityControllerTest.test_isCalendarSignRebate.executor": "Run",
+    "JUnit.RaffleActivityControllerTest.test_querySkuProductListByActivityId.executor": "Run",
     "JUnit.RaffleActivityControllerTest.test_queryUserActivityAccount.executor": "Run",
+    "JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount.executor": "Run",
     "JUnit.RaffleActivityCountDaoTest.test_queryRaffleActivityCountByActivityCountId.executor": "Run",
     "JUnit.RaffleActivityDaoTest.test_.executor": "Run",
     "JUnit.RaffleActivityOrderDaoTest.test_insert.executor": "Run",
@@ -120,7 +155,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.Application.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "fix-xq-mysql-lock",
+    "git-widget-placeholder": "xq-credit-case",
     "kotlin-language-version-configured": "true",
     "last_directory_selection": "D:/Projects/big-market/big-market-types/src/main/java/cn/xq",
     "last_opened_file_path": "D:/Projects/big-market/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/po",
@@ -162,7 +197,7 @@
       <recent name="cn.xq.test.infrastructure" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight">
+  <component name="RunManager" selected="JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount">
     <configuration name="BehaviorRebateServiceTest.test_createOrder" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
@@ -179,7 +214,23 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RaffleActivityControllerTest.test_calendarSignRebate" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CreditAdjustServiceTest.test_createOrder_forward" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="big-market-app" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="cn.xq.test.credit.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="cn.xq.test.credit" />
+      <option name="MAIN_CLASS_NAME" value="cn.xq.test.credit.CreditAdjustServiceTest" />
+      <option name="METHOD_NAME" value="test_createOrder_forward" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RaffleActivityControllerTest.test_creditPayExchangeSku" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
         <pattern>
@@ -189,13 +240,13 @@
       </extension>
       <option name="PACKAGE_NAME" value="cn.xq.test.trigger" />
       <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleActivityControllerTest" />
-      <option name="METHOD_NAME" value="test_calendarSignRebate" />
+      <option name="METHOD_NAME" value="test_creditPayExchangeSku" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RaffleActivityControllerTest.test_isCalendarSignRebate" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RaffleActivityControllerTest.test_querySkuProductListByActivityId" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
         <pattern>
@@ -205,13 +256,13 @@
       </extension>
       <option name="PACKAGE_NAME" value="cn.xq.test.trigger" />
       <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleActivityControllerTest" />
-      <option name="METHOD_NAME" value="test_isCalendarSignRebate" />
+      <option name="METHOD_NAME" value="test_querySkuProductListByActivityId" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RaffleActivityControllerTest.test_queryUserActivityAccount" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RaffleActivityControllerTest.test_queryUserCreditAccount" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
         <pattern>
@@ -221,23 +272,7 @@
       </extension>
       <option name="PACKAGE_NAME" value="cn.xq.test.trigger" />
       <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleActivityControllerTest" />
-      <option name="METHOD_NAME" value="test_queryUserActivityAccount" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="big-market-app" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="cn.xq.test.trigger.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="cn.xq.test.trigger" />
-      <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleStrategyControllerTest" />
-      <option name="METHOD_NAME" value="test_queryRaffleStrategyRuleWeight" />
+      <option name="METHOD_NAME" value="test_queryUserCreditAccount" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -259,20 +294,20 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="JUnit.RaffleActivityControllerTest.test_calendarSignRebate" />
-      <item itemvalue="JUnit.RaffleActivityControllerTest.test_isCalendarSignRebate" />
-      <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserActivityAccount" />
-      <item itemvalue="JUnit.RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight" />
+      <item itemvalue="JUnit.RaffleActivityControllerTest.test_creditPayExchangeSku" />
+      <item itemvalue="JUnit.RaffleActivityControllerTest.test_querySkuProductListByActivityId" />
+      <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount" />
+      <item itemvalue="JUnit.CreditAdjustServiceTest.test_createOrder_forward" />
       <item itemvalue="JUnit.BehaviorRebateServiceTest.test_createOrder" />
       <item itemvalue="Spring Boot.Application" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount" />
+        <item itemvalue="JUnit.RaffleActivityControllerTest.test_creditPayExchangeSku" />
+        <item itemvalue="JUnit.RaffleActivityControllerTest.test_querySkuProductListByActivityId" />
+        <item itemvalue="JUnit.CreditAdjustServiceTest.test_createOrder_forward" />
         <item itemvalue="JUnit.BehaviorRebateServiceTest.test_createOrder" />
-        <item itemvalue="JUnit.RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight" />
-        <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserActivityAccount" />
-        <item itemvalue="JUnit.RaffleActivityControllerTest.test_isCalendarSignRebate" />
-        <item itemvalue="JUnit.RaffleActivityControllerTest.test_calendarSignRebate" />
       </list>
     </recent_temporary>
   </component>
@@ -533,7 +568,15 @@
       <option name="project" value="LOCAL" />
       <updated>1784099524338</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="fix: 增加redis锁，账户修改前的查询判断，避免产生间隙锁问题">
+      <option name="closed" value="true" />
+      <created>1784207804853</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1784207804853</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -598,7 +641,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: 策略概率装配处理" />
     <MESSAGE value="feat: 策略权重概率装配处理" />
     <MESSAGE value="feat: 抽奖前置规则过滤" />
     <MESSAGE value="feat: 抽奖前置规则过滤" />
@@ -623,7 +665,8 @@
     <MESSAGE value="feat: 解决clear缓存更新数据库库存队列的问题" />
     <MESSAGE value="feat: 没用的提交" />
     <MESSAGE value="feat: 用户行为返利结算" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: 用户行为返利结算" />
+    <MESSAGE value="fix: 增加redis锁，账户修改前的查询判断，避免产生间隙锁问题" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: 增加redis锁，账户修改前的查询判断，避免产生间隙锁问题" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -689,11 +732,6 @@
           <option name="timeStamp" value="37" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleActivityController.java</url>
-          <line>211</line>
-          <option name="timeStamp" value="41" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/BehaviorRebateRepository.java</url>
           <line>147</line>
           <option name="timeStamp" value="42" />
@@ -702,6 +740,71 @@
           <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/StrategyRepository.java</url>
           <line>439</line>
           <option name="timeStamp" value="43" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/quota/rule/impl/ActivitySkuStockActionChain.java</url>
+          <line>33</line>
+          <option name="timeStamp" value="47" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java</url>
+          <line>233</line>
+          <option name="timeStamp" value="48" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/armory/ActivityArmory.java</url>
+          <line>25</line>
+          <option name="timeStamp" value="50" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/BehaviorRebateRepository.java</url>
+          <line>129</line>
+          <option name="timeStamp" value="51" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/BehaviorRebateRepository.java</url>
+          <line>120</line>
+          <option name="timeStamp" value="52" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/armory/ActivityArmory.java</url>
+          <line>53</line>
+          <option name="timeStamp" value="53" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java</url>
+          <line>228</line>
+          <option name="timeStamp" value="54" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/service/BehaviorRebateService.java</url>
+          <line>35</line>
+          <option name="timeStamp" value="55" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/rebate/service/BehaviorRebateService.java</url>
+          <line>87</line>
+          <option name="timeStamp" value="56" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/BehaviorRebateRepository.java</url>
+          <line>78</line>
+          <option name="timeStamp" value="57" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleActivityController.java</url>
+          <line>106</line>
+          <option name="timeStamp" value="59" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java</url>
+          <line>505</line>
+          <option name="timeStamp" value="60" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java</url>
+          <line>88</line>
+          <option name="timeStamp" value="61" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

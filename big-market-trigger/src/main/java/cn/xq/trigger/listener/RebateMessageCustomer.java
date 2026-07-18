@@ -1,10 +1,17 @@
 package cn.xq.trigger.listener;
 
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
+import cn.xq.domain.activity.model.vo.OrderTradeTypeVO;
 import cn.xq.domain.activity.service.IRaffleActivityAccountQuotaService;
+import cn.xq.domain.credit.model.entity.TradeEntity;
+import cn.xq.domain.credit.model.vo.TradeNameVO;
+import cn.xq.domain.credit.model.vo.TradeTypeVO;
+import cn.xq.domain.credit.service.ICreditAdjustService;
 import cn.xq.domain.rebate.event.SendRebateMessageEvent;
 import cn.xq.domain.rebate.model.vo.RebateTypeVO;
+import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.event.BaseEvent;
+import cn.xq.types.exception.AppException;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import lombok.extern.slf4j.Slf4j;
@@ -14,6 +21,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
 
 /**
  * @description: 监听：返利消息消费
@@ -29,6 +37,9 @@ public class RebateMessageCustomer {
     @Resource
     private IRaffleActivityAccountQuotaService raffleActivityAccountQuotaService;
 
+    @Resource
+    private ICreditAdjustService creditAdjustService;
+
     @RabbitListener(queuesToDeclare = @Queue(value = "${spring.rabbitmq.topic.send_rebate}"))
     public void listener(String message){
         try{
@@ -38,21 +49,38 @@ public class RebateMessageCustomer {
             }.getType());
 
             SendRebateMessageEvent.RebateMessage rebateMessage = eventMessage.getData();
-            if(!RebateTypeVO.SKU.getCode().equals(rebateMessage.getRebateType())){
-                log.info("监听用户行为返利消息 - 非sku奖励暂时不处理 topic:{} message:{}", topic, message);
-                return;
+
+            switch (rebateMessage.getRebateType()){
+                case "sku":
+                    SkuRechargeEntity skuRechargeEntity = SkuRechargeEntity.builder()
+                            .userId(rebateMessage.getUserId())
+                            .sku(Long.valueOf(rebateMessage.getRebateConfig()))
+                            .outBusinessNo(rebateMessage.getBizId())
+                            .orderTradeTypeVO(OrderTradeTypeVO.rebate_no_pay_trade)
+                            .build();
+                    raffleActivityAccountQuotaService.createOrder(skuRechargeEntity);
+                    break;
+                case "integral":
+                    TradeEntity tradeEntity = TradeEntity.builder()
+                            .userId(rebateMessage.getUserId())
+                            .tradeName(TradeNameVO.REBATE)
+                            .tradeType(TradeTypeVO.FORWARD)
+                            .amount(new BigDecimal(rebateMessage.getRebateConfig()))
+                            .outBusinessNo(rebateMessage.getBizId())
+                            .build();
+                    creditAdjustService.createOrder(tradeEntity);
+                    break;
             }
 
-            // 2. 入账奖励
-            SkuRechargeEntity skuRechargeEntity = SkuRechargeEntity.builder()
-                    .userId(rebateMessage.getUserId())
-                    .sku(Long.valueOf(rebateMessage.getRebateConfig()))
-                    .outBusinessNo(rebateMessage.getBizId())
-                    .build();
-            raffleActivityAccountQuotaService.createOrder(skuRechargeEntity);
-
             log.info("监听用户行为返利消息 入账成功 topic:{} message:{}", topic, message);
-        }catch (Exception e){
+        }catch (AppException e){
+            if(ResponseCode.INDEX_DUP.getCode().equals(e.getCode())){
+                log.warn("监听用户行为返利消息，消费重复 topic:{} message:{}", topic, message, e);
+                return;
+            }
+            throw e;
+        }
+        catch (Exception e){
             log.error("监听用户行为返利消息，消费失败 topic:{} message:{}", topic, message, e);
             throw e;
         }

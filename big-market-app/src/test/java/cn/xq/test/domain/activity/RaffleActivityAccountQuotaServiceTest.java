@@ -1,9 +1,12 @@
 package cn.xq.test.domain.activity;
 
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
+import cn.xq.domain.activity.model.entity.UnpaidActivityOrderEntity;
+import cn.xq.domain.activity.model.vo.OrderTradeTypeVO;
 import cn.xq.domain.activity.service.IRaffleActivityAccountQuotaService;
 import cn.xq.domain.activity.service.armory.IActivityArmory;
 import cn.xq.types.exception.AppException;
+import com.alibaba.fastjson2.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Before;
@@ -40,9 +43,10 @@ public class RaffleActivityAccountQuotaServiceTest {
                 .userId("xq")
                 .sku(9011L)
                 .outBusinessNo("700091009113")
+                .orderTradeTypeVO(OrderTradeTypeVO.rebate_no_pay_trade)
                 .build();
-        String orderId = raffleOrder.createOrder(skuRechargeEntity);
-        log.info("测试结果：{}", orderId);
+        UnpaidActivityOrderEntity unpaidActivityOrder = raffleOrder.createOrder(skuRechargeEntity);
+        log.info("测试结果：{}", JSON.toJSONString(unpaidActivityOrder));
     }
 
 
@@ -60,13 +64,26 @@ public class RaffleActivityAccountQuotaServiceTest {
                         .userId("xq")
                         .sku(9011L)
                         .outBusinessNo(RandomStringUtils.randomNumeric(12))
+                        .orderTradeTypeVO(OrderTradeTypeVO.rebate_no_pay_trade)
                         .build();
-                String orderId = raffleOrder.createOrder(skuRechargeEntity);
-                log.info("测试结果：{}", orderId);
+                UnpaidActivityOrderEntity unpaidActivityOrder = raffleOrder.createOrder(skuRechargeEntity);
+                log.info("测试结果：{}", JSON.toJSONString(unpaidActivityOrder));
             }catch (AppException e){
                 log.warn(e.getInfo());
             }
         }
         new CountDownLatch(1).await();
+    }
+
+    @Test
+    public void test_credit_pay_trade(){
+        SkuRechargeEntity skuRechargeEntity = SkuRechargeEntity.builder()
+                .userId("xiaofuge")
+                .sku(9011L)
+                .outBusinessNo("70009240611002")
+                .orderTradeTypeVO(OrderTradeTypeVO.credit_pay_trade)
+                .build();
+        UnpaidActivityOrderEntity unpaidActivityOrder = raffleOrder.createOrder(skuRechargeEntity);
+        log.info("测试结果：{}", JSON.toJSONString(unpaidActivityOrder));
     }
 }

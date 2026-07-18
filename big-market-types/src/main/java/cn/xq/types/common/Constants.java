@@ -44,6 +44,10 @@ public class Constants {
 
         public static String ACTIVITY_SKU_STOCK_QUEUE_SKU_SET_KEY = "big_market_activity_sku_stock_queue_sku_set_key_";
 
+        public static String ACTIVITY_ACCOUNT_UPDATE_LOCK = "big_market_activity_account_update_lock_";
+
         public static String AWARD_KEY = "big_market_award_key_";
+
+        public static String USER_CREDIT_ACCOUNT_LOCK = "big_market_user_credit_account_lock_";
     }
 }
