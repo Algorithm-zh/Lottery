@@ -2,6 +2,7 @@ package cn.xq.domain.activity.model.aggregate;
 
 
 import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
+import cn.xq.domain.activity.model.vo.OrderStateVO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -46,4 +47,7 @@ public class CreateQuotaOrderAggregate {
      */
     private ActivityOrderEntity activityOrderEntity;
 
+    public void setOrderState(OrderStateVO orderState){
+        this.activityOrderEntity.setState(orderState);
+    }
 }

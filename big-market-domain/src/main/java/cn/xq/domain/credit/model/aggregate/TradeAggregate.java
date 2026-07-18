@@ -1,9 +1,13 @@
 package cn.xq.domain.credit.model.aggregate;
 
+import cn.xq.domain.award.model.vo.TaskStateVO;
 import cn.xq.domain.credit.model.entity.CreditAccountEntity;
 import cn.xq.domain.credit.model.entity.CreditOrderEntity;
+import cn.xq.domain.credit.model.entity.TaskEntity;
+import cn.xq.domain.credit.model.event.CreditAdjustSuccessMessageEvent;
 import cn.xq.domain.credit.model.vo.TradeNameVO;
 import cn.xq.domain.credit.model.vo.TradeTypeVO;
+import cn.xq.types.event.BaseEvent;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,6 +32,8 @@ public class TradeAggregate {
 
     private CreditOrderEntity creditOrderEntity;
 
+    // 任务实体 - 补偿mq消息
+    private TaskEntity taskEntity;
 
     public static CreditAccountEntity createCreditAccountEntity(String userId, BigDecimal adjustAmount){
         return CreditAccountEntity.builder()
@@ -44,6 +50,16 @@ public class TradeAggregate {
                 .tradeType(tradeType)
                 .tradeAmount(tradeAmount)
                 .outBusinessNo(outBusinessNo)
+                .build();
+    }
+
+    public static TaskEntity createTaskEntity(String userId, String topic, String messageId, BaseEvent.EventMessage<CreditAdjustSuccessMessageEvent.CreditAdjustSuccessMessage> message){
+        return TaskEntity.builder()
+                .userId(userId)
+                .topic(topic)
+                .messageId(messageId)
+                .message(message)
+                .state(TaskStateVO.create)
                 .build();
     }
 }

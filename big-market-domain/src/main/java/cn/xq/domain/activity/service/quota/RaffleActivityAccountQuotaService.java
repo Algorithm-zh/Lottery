@@ -6,17 +6,20 @@ import cn.xq.domain.activity.model.entity.ActivityCountEntity;
 import cn.xq.domain.activity.model.entity.ActivityEntity;
 import cn.xq.domain.activity.model.entity.ActivityOrderEntity;
 import cn.xq.domain.activity.model.entity.ActivitySkuEntity;
+import cn.xq.domain.activity.model.entity.DeliveryOrderEntity;
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
 import cn.xq.domain.activity.model.vo.ActivitySkuStockKeyVO;
 import cn.xq.domain.activity.model.vo.OrderStateVO;
 import cn.xq.domain.activity.repository.IActivityRepository;
 import cn.xq.domain.activity.service.IRaffleActivitySkuStockService;
+import cn.xq.domain.activity.service.quota.policy.ITradePolicy;
 import cn.xq.domain.activity.service.quota.rule.factory.DefaultActivityChainFactory;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @description: 抽奖活动服务
@@ -24,14 +27,10 @@ import java.util.List;
 @Service
 public class RaffleActivityAccountQuotaService extends AbstractRaffleActivityAccountQuota implements IRaffleActivitySkuStockService {
 
-    public RaffleActivityAccountQuotaService(IActivityRepository activityRepository, DefaultActivityChainFactory defaultActivityChainFactory, IActivityRepository activityRepository1) {
-        super(activityRepository, defaultActivityChainFactory, activityRepository1);
+    public RaffleActivityAccountQuotaService(IActivityRepository activityRepository, DefaultActivityChainFactory defaultActivityChainFactory, Map<String, ITradePolicy> tradePolicyGroup, IActivityRepository activityRepository1) {
+        super(activityRepository, defaultActivityChainFactory, tradePolicyGroup, activityRepository1);
     }
 
-    @Override
-    protected void doSaveOrder(CreateQuotaOrderAggregate createQuotaOrderAggregate) {
-        activityRepository.doSaveOrder(createQuotaOrderAggregate);
-    }
 
     @Override
     protected CreateQuotaOrderAggregate buildOrderAggregate(SkuRechargeEntity skuRechargeEntity, ActivitySkuEntity activitySkuEntity, ActivityEntity activityEntity, ActivityCountEntity activityCountEntity) {
@@ -47,7 +46,7 @@ public class RaffleActivityAccountQuotaService extends AbstractRaffleActivityAcc
                 .totalCount(activityCountEntity.getTotalCount())
                 .dayCount(activityCountEntity.getDayCount())
                 .monthCount(activityCountEntity.getMonthCount())
-                .state(OrderStateVO.completed)
+                .payAmount(activitySkuEntity.getProductAmount())
                 .outBusinessNo(skuRechargeEntity.getOutBusinessNo())
                 .build();
         // 构建聚合对象
@@ -80,6 +79,11 @@ public class RaffleActivityAccountQuotaService extends AbstractRaffleActivityAcc
     @Override
     public void clearActivitySkuStock(Long sku) {
         activityRepository.clearActivitySkuStock(sku);
+    }
+
+    @Override
+    public void updateOrder(DeliveryOrderEntity deliveryOrderEntity) {
+        activityRepository.updateOrder(deliveryOrderEntity);
     }
 
     @Override

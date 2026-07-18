@@ -1,6 +1,7 @@
 package cn.xq.trigger.listener;
 
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
+import cn.xq.domain.activity.model.vo.OrderTradeTypeVO;
 import cn.xq.domain.activity.service.IRaffleActivityAccountQuotaService;
 import cn.xq.domain.credit.model.entity.TradeEntity;
 import cn.xq.domain.credit.model.vo.TradeNameVO;
@@ -55,6 +56,7 @@ public class RebateMessageCustomer {
                             .userId(rebateMessage.getUserId())
                             .sku(Long.valueOf(rebateMessage.getRebateConfig()))
                             .outBusinessNo(rebateMessage.getBizId())
+                            .orderTradeTypeVO(OrderTradeTypeVO.rebate_no_pay_trade)
                             .build();
                     raffleActivityAccountQuotaService.createOrder(skuRechargeEntity);
                     break;

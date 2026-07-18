@@ -2,14 +2,21 @@ package cn.xq.infrastructure.persistent.po;
 
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
  * 抽奖活动单
  */
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class RaffleActivityOrder {
     @Schema(description="自增ID")
     private Long id;
@@ -33,6 +40,8 @@ public class RaffleActivityOrder {
     private Integer dayCount;
     @Schema(description="月次数")
     private Integer monthCount;
+    @Schema(description = "支付金额【积分】")
+    private BigDecimal payAmount;
     @Schema(description="订单状态（complete）")
     private String state;
     @Schema(description="业务仿重ID - 外部透传的，确保幂等")

@@ -1,6 +1,7 @@
 package cn.xq.domain.activity.service;
 
 import cn.xq.domain.activity.model.entity.ActivityAccountEntity;
+import cn.xq.domain.activity.model.entity.DeliveryOrderEntity;
 import cn.xq.domain.activity.model.entity.SkuRechargeEntity;
 
 /**
@@ -17,6 +18,12 @@ public interface IRaffleActivityAccountQuotaService {
      * @return 活动ID
      */
     String createOrder(SkuRechargeEntity skuRechargeEntity);
+
+    /**
+     * 更新订单状态
+     * @param deliveryOrderEntity
+     */
+    void updateOrder(DeliveryOrderEntity deliveryOrderEntity);
 
     /**
      * 查询用户当天已经参与抽奖次数
