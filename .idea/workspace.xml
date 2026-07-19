@@ -4,28 +4,33 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75750ffa-1b78-404a-ac56-3e7848104683" name="Changes" comment="fix: 增加redis锁，账户修改前的查询判断，避免产生间隙锁问题">
-      <change afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductShopCartRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/model/entity/SkuProductEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/model/entity/UnpaidActivityOrderEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/IRaffleActivitySkuProductService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/product/RaffleActivitySkuProductService.java" afterDir="false" />
+    <list default="true" id="75750ffa-1b78-404a-ac56-3e7848104683" name="Changes" comment="feat: 积分应用场景接口实现">
+      <change afterPath="$PROJECT_DIR$/docs/dev-ops/mysql/sql/nacos.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/json_assistant_history.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/IRaffleActivityService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/IRaffleActivityService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/raffle_activity_order_mapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/mybatis/mapper/raffle_activity_order_mapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/domain/activity/RaffleActivityAccountQuotaServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/domain/activity/RaffleActivityAccountQuotaServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/trigger/RaffleActivityControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/test/java/cn/xq/test/trigger/RaffleActivityControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/repository/IActivityRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/repository/IActivityRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/IRaffleActivityAccountQuotaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/IRaffleActivityAccountQuotaService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/quota/AbstractRaffleActivityAccountQuota.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/activity/service/quota/AbstractRaffleActivityAccountQuota.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/repository/ICreditRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/repository/ICreditRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/CreditAdjustService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/CreditAdjustService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/ICreditAdjustService.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-domain/src/main/java/cn/xq/domain/credit/service/ICreditAdjustService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IRaffleActivityOrderDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/dao/IRaffleActivityOrderDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/CreditRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/CreditRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/ActivityDrawRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/ActivityDrawRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/ActivityDrawResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/ActivityDrawResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleAwardListRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleAwardListRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleAwardListResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleAwardListResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyRuleWeightRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyRuleWeightRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyRuleWeightResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/RaffleStrategyRuleWeightResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductShopCartRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/SkuProductShopCartRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/UserActivityAccountRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/UserActivityAccountRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/UserActivityAccountResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-api/src/main/java/cn/xq/trigger/api/dto/UserActivityAccountResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-app/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-app/src/main/java/cn/xq/Application.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/main/java/cn/xq/Application.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-app/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-app/src/main/resources/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-trigger/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-trigger/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleActivityController.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleActivityController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleStrategyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleStrategyController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/dev-ops/docker-compose-environment.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docs/dev-ops/docker-compose-environment.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/dev-ops/mysql/sql/big_market.sql" beforeDir="false" afterPath="$PROJECT_DIR$/docs/dev-ops/mysql/sql/big_market.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/dev-ops/mysql/sql/big_market_01.sql" beforeDir="false" afterPath="$PROJECT_DIR$/docs/dev-ops/mysql/sql/big_market_01.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/dev-ops/mysql/sql/big_market_02.sql" beforeDir="false" afterPath="$PROJECT_DIR$/docs/dev-ops/mysql/sql/big_market_02.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <list id="d3833862-01b8-49b2-8918-834dc8aeaec6" name="昨天的代码" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -34,7 +39,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="328" />
+    <option name="cachedIndexableFilesCount" value="349" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -55,7 +60,7 @@
     </option>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="xq-credit-case" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -93,90 +98,91 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Docker.dev-ops/docker-compose-environment.yml.rabbitmq: Compose Deployment.executor": "Run",
-    "Docker.dev-ops/docker-compose-environment.yml.redis: Compose Deployment.executor": "Run",
-    "Docker.dev-ops/docker-compose-environment.yml: Compose Deployment.executor": "Run",
-    "JUnit.ApiTest.test.executor": "Run",
-    "JUnit.AwardDaoTest.executor": "Run",
-    "JUnit.AwardDaoTest.test_queryAwardList.executor": "Run",
-    "JUnit.AwardServiceTest.test_saveUserAwardRecord.executor": "Run",
-    "JUnit.BehaviorRebateServiceTest.test_createOrder.executor": "Run",
-    "JUnit.CreditAdjustServiceTest.test_createOrder_forward.executor": "Run",
-    "JUnit.LogicChainTest.test_LogicChain_rule_blacklist.executor": "Run",
-    "JUnit.LogicChainTest.test_LogicChain_rule_default.executor": "Run",
-    "JUnit.LogicChainTest.test_LogicChain_rule_weight.executor": "Run",
-    "JUnit.LogicTreeTest.test_tree_rule.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_armory.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_calendarSignRebate.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_creditPayExchangeSku.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_draw.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_draw_blacklist.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_isCalendarSignRebate.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_querySkuProductListByActivityId.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_queryUserActivityAccount.executor": "Run",
-    "JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount.executor": "Run",
-    "JUnit.RaffleActivityCountDaoTest.test_queryRaffleActivityCountByActivityCountId.executor": "Run",
-    "JUnit.RaffleActivityDaoTest.test_.executor": "Run",
-    "JUnit.RaffleActivityOrderDaoTest.test_insert.executor": "Run",
-    "JUnit.RaffleActivityOrderDaoTest.test_insert_random.executor": "Run",
-    "JUnit.RaffleActivityOrderDaoTest.test_queryRaffleActivityOrderByUserId.executor": "Run",
-    "JUnit.RaffleActivityPartakeServiceTest.test_createOrder.executor": "Run",
-    "JUnit.RaffleActivitySkuTest.test_queryRaffleActivityCountByActivityCountId.executor": "Run",
-    "JUnit.RaffleOrderTest.test_createRaffleActivityOrder.executor": "Run",
-    "JUnit.RaffleOrderTest.test_createSkuRechargeOrder.executor": "Run",
-    "JUnit.RaffleStrategyControllerTest.test_queryRaffleAwardList.executor": "Run",
-    "JUnit.RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight.executor": "Run",
-    "JUnit.RaffleStrategyTest.test_performRaffle.executor": "Run",
-    "JUnit.RaffleStrategyTest.test_performRaffle_backlist.executor": "Run",
-    "JUnit.RaffleStrategyTest.test_raffle_center_rule_lock.executor": "Run",
-    "JUnit.StrategyArmoryTest.executor": "Run",
-    "JUnit.StrategyArmoryTest.test_getAssembleRandomVal.executor": "Run",
-    "JUnit.StrategyArmoryTest.test_getRandomAwardId.executor": "Run",
-    "JUnit.StrategyArmoryTest.test_getRandomAwardId_ruleWeight.executor": "Run",
-    "JUnit.StrategyArmoryTest.test_strategyArmory.executor": "Run",
-    "JUnit.StrategyRepositoryTest.queryRuleTreeVOByTreeId.executor": "Run",
-    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
-    "Maven.big-market [install].executor": "Run",
-    "Maven.big-market-trigger [clean].executor": "Run",
-    "Maven.big-market-trigger [compile].executor": "Run",
-    "Maven.big-market-trigger [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Spring Boot.Application.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "xq-credit-case",
-    "kotlin-language-version-configured": "true",
-    "last_directory_selection": "D:/Projects/big-market/big-market-types/src/main/java/cn/xq",
-    "last_opened_file_path": "D:/Projects/big-market/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/po",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "MavenSettings",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Docker.dev-ops/docker-compose-environment.yml.nacos: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.dev-ops/docker-compose-environment.yml.rabbitmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.dev-ops/docker-compose-environment.yml.redis: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.dev-ops/docker-compose-environment.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ApiTest.test.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AwardDaoTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AwardDaoTest.test_queryAwardList.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AwardServiceTest.test_saveUserAwardRecord.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BehaviorRebateServiceTest.test_createOrder.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CreditAdjustServiceTest.test_createOrder_forward.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LogicChainTest.test_LogicChain_rule_blacklist.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LogicChainTest.test_LogicChain_rule_default.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LogicChainTest.test_LogicChain_rule_weight.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LogicTreeTest.test_tree_rule.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_armory.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_calendarSignRebate.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_creditPayExchangeSku.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_draw.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_draw_blacklist.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_isCalendarSignRebate.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_querySkuProductListByActivityId.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_queryUserActivityAccount.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityCountDaoTest.test_queryRaffleActivityCountByActivityCountId.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityDaoTest.test_.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityOrderDaoTest.test_insert.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityOrderDaoTest.test_insert_random.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityOrderDaoTest.test_queryRaffleActivityOrderByUserId.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivityPartakeServiceTest.test_createOrder.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleActivitySkuTest.test_queryRaffleActivityCountByActivityCountId.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleOrderTest.test_createRaffleActivityOrder.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleOrderTest.test_createSkuRechargeOrder.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleStrategyControllerTest.test_queryRaffleAwardList.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleStrategyTest.test_performRaffle.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleStrategyTest.test_performRaffle_backlist.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RaffleStrategyTest.test_raffle_center_rule_lock.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StrategyArmoryTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StrategyArmoryTest.test_getAssembleRandomVal.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StrategyArmoryTest.test_getRandomAwardId.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StrategyArmoryTest.test_getRandomAwardId_ruleWeight.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StrategyArmoryTest.test_strategyArmory.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StrategyRepositoryTest.queryRuleTreeVOByTreeId.executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.big-market [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.big-market-trigger [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.big-market-trigger [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.big-market-trigger [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Spring Boot.Application.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;D:/Projects/big-market/big-market-types/src/main/java/cn/xq&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Projects/big-market/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/po&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mysql",
-      "redis"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;,
+      &quot;redis&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
@@ -197,7 +203,7 @@
       <recent name="cn.xq.test.infrastructure" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount">
+  <component name="RunManager" selected="Spring Boot.Application">
     <configuration name="BehaviorRebateServiceTest.test_createOrder" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
@@ -214,23 +220,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CreditAdjustServiceTest.test_createOrder_forward" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="big-market-app" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="cn.xq.test.credit.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="cn.xq.test.credit" />
-      <option name="MAIN_CLASS_NAME" value="cn.xq.test.credit.CreditAdjustServiceTest" />
-      <option name="METHOD_NAME" value="test_createOrder_forward" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RaffleActivityControllerTest.test_creditPayExchangeSku" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RaffleActivityControllerTest.test_queryUserActivityAccount" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
         <pattern>
@@ -240,13 +230,13 @@
       </extension>
       <option name="PACKAGE_NAME" value="cn.xq.test.trigger" />
       <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleActivityControllerTest" />
-      <option name="METHOD_NAME" value="test_creditPayExchangeSku" />
+      <option name="METHOD_NAME" value="test_queryUserActivityAccount" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RaffleActivityControllerTest.test_querySkuProductListByActivityId" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="big-market-app" />
       <extension name="coverage">
         <pattern>
@@ -255,24 +245,8 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="cn.xq.test.trigger" />
-      <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleActivityControllerTest" />
-      <option name="METHOD_NAME" value="test_querySkuProductListByActivityId" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RaffleActivityControllerTest.test_queryUserCreditAccount" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="big-market-app" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="cn.xq.test.trigger.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="cn.xq.test.trigger" />
-      <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleActivityControllerTest" />
-      <option name="METHOD_NAME" value="test_queryUserCreditAccount" />
+      <option name="MAIN_CLASS_NAME" value="cn.xq.test.trigger.RaffleStrategyControllerTest" />
+      <option name="METHOD_NAME" value="test_queryRaffleStrategyRuleWeight" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -293,21 +267,42 @@
       </deployment>
       <method v="2" />
     </configuration>
+    <configuration name="dev-ops/docker-compose-environment.yml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docs/dev-ops/docker-compose-environment.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="dev-ops/docker-compose-environment.yml.nacos: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="nacos" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="docs/dev-ops/docker-compose-environment.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
     <list>
-      <item itemvalue="JUnit.RaffleActivityControllerTest.test_creditPayExchangeSku" />
-      <item itemvalue="JUnit.RaffleActivityControllerTest.test_querySkuProductListByActivityId" />
-      <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount" />
-      <item itemvalue="JUnit.CreditAdjustServiceTest.test_createOrder_forward" />
+      <item itemvalue="Docker.dev-ops/docker-compose-environment.yml: Compose Deployment" />
+      <item itemvalue="Docker.dev-ops/docker-compose-environment.yml.nacos: Compose Deployment" />
+      <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserActivityAccount" />
+      <item itemvalue="JUnit.RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight" />
       <item itemvalue="JUnit.BehaviorRebateServiceTest.test_createOrder" />
       <item itemvalue="Spring Boot.Application" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserCreditAccount" />
-        <item itemvalue="JUnit.RaffleActivityControllerTest.test_creditPayExchangeSku" />
-        <item itemvalue="JUnit.RaffleActivityControllerTest.test_querySkuProductListByActivityId" />
-        <item itemvalue="JUnit.CreditAdjustServiceTest.test_createOrder_forward" />
+        <item itemvalue="Docker.dev-ops/docker-compose-environment.yml: Compose Deployment" />
+        <item itemvalue="Docker.dev-ops/docker-compose-environment.yml.nacos: Compose Deployment" />
         <item itemvalue="JUnit.BehaviorRebateServiceTest.test_createOrder" />
+        <item itemvalue="JUnit.RaffleStrategyControllerTest.test_queryRaffleStrategyRuleWeight" />
+        <item itemvalue="JUnit.RaffleActivityControllerTest.test_queryUserActivityAccount" />
       </list>
     </recent_temporary>
   </component>
@@ -793,18 +788,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/big-market-trigger/src/main/java/cn/xq/trigger/http/RaffleActivityController.java</url>
-          <line>106</line>
+          <line>108</line>
           <option name="timeStamp" value="59" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java</url>
           <line>505</line>
           <option name="timeStamp" value="60" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/big-market-infrastructure/src/main/java/cn/xq/infrastructure/persistent/repository/ActivityRepository.java</url>
-          <line>88</line>
-          <option name="timeStamp" value="61" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
