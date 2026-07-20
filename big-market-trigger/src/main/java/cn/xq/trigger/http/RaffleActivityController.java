@@ -34,6 +34,7 @@ import cn.xq.trigger.api.dto.SkuProductResponseDTO;
 import cn.xq.trigger.api.dto.SkuProductShopCartRequestDTO;
 import cn.xq.trigger.api.dto.UserActivityAccountRequestDTO;
 import cn.xq.trigger.api.dto.UserActivityAccountResponseDTO;
+import cn.xq.types.annotations.DCCValue;
 import cn.xq.types.enums.ResponseCode;
 import cn.xq.types.exception.AppException;
 import cn.xq.types.model.Response;
@@ -95,6 +96,9 @@ public class RaffleActivityController implements IRaffleActivityService {
     @Resource
     private IBehaviorRebateService behaviorRebateService;
 
+    @DCCValue("degradeSwitch:open")
+    private String degradeSwitch;//降级开关
+
     /**
      * 活动装配 - 数据预热 | 把活动配置的对应的sku一起装配
      * @param activityId 活动ID
@@ -136,6 +140,12 @@ public class RaffleActivityController implements IRaffleActivityService {
         // 串联整个抽奖流程
         try{
             log.info("活动抽奖 userId:{} activityId:{}", request.getUserId(), request.getActivityId());
+            if(!"open".equals(degradeSwitch)){
+                return Response.<ActivityDrawResponseDTO>builder()
+                        .code(ResponseCode.DEGRADE_SWITCH.getCode())
+                        .info(ResponseCode.DEGRADE_SWITCH.getInfo())
+                        .build();
+            }
             // 1. 参数校验
             if(StringUtils.isBlank(request.getUserId()) || null == request.getActivityId()){
                 throw new AppException(ResponseCode.ILLEGAL_PARAMETER.getCode(), ResponseCode.ILLEGAL_PARAMETER.getInfo());
