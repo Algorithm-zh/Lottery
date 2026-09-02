@@ -1,2 +1,2 @@
-# xfg-frame-archetype - DDD 脚手架
+基于DDD的营销抽奖系统
 
